@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="ky">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Салкын Төр — меню жана кабиналарды брондоо</title>
+<meta name="description" content="«Салкын Төр» кафеси: меню, баалар жана кабиналарды онлайн брондоо.">
+<meta name="theme-color" content="#0B1220">
+<link rel="icon" href="assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0B1220; --dusk:#121B30; --rise:#1A2540;
+  --gold:#C9A65E; --gold-hi:#EBD8A8; --felt:#ECE6D8; --mute:#98A2B6; --glade:#8CC2B4;
+  --line:rgba(201,166,94,.26); --pad:clamp(18px,5vw,48px);
+  --display:'Forum','Cormorant Garamond',Georgia,serif; --text:'Golos Text',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--felt);font:17px/1.55 var(--text);
+  background-image:radial-gradient(70% 45% at 85% 0%,rgba(46,78,150,.26),transparent 70%),radial-gradient(60% 40% at 0% 55%,rgba(30,62,118,.2),transparent 70%);background-attachment:fixed}
+body.has-order{padding-bottom:86px}
+img{max-width:100%;display:block}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:var(--pad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* кнопки */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-hi);font-weight:500;text-decoration:none;transition:background .25s,color .25s,transform .15s}
+.btn:hover{background:rgba(201,166,94,.12)}
+.btn:active{transform:scale(.97)}
+.btn.solid{background:var(--gold);color:#1A1407;border-color:var(--gold);font-weight:600}
+.btn.solid:hover{background:var(--gold-hi)}
+.btn.quiet{border-color:rgba(152,162,182,.4);color:var(--mute)}
+.btn.small{min-height:42px;padding:0 18px;font-size:15px}
+
+/* орнамент — завиток «кочкор мүйүз» */
+.orn{display:block;width:min(260px,62vw);height:auto;margin-inline:auto;color:var(--gold)}
+.orn path{fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.orn.in path{stroke-dashoffset:0;transition:stroke-dashoffset 1.6s cubic-bezier(.4,0,.2,1)}
+
+/* первый экран */
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;padding:84px var(--pad) 56px;text-align:center}
+#sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:160px;background:linear-gradient(transparent,var(--night));pointer-events:none}
+.top{position:absolute;inset:0 0 auto;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px var(--pad)}
+.here{font-size:14px;color:var(--glade);border:1px solid rgba(140,194,180,.4);border-radius:999px;padding:6px 14px}
+.lang{display:flex;margin-left:auto;border:1px solid var(--line);border-radius:999px;padding:3px;background:rgba(11,18,32,.5)}
+.lang button{min-width:48px;min-height:36px;border:0;border-radius:999px;background:transparent;color:var(--mute);font-size:13px;font-weight:600;letter-spacing:.04em}
+.lang button[aria-pressed=true]{background:var(--gold);color:#1A1407}
+.hero-in{position:relative;z-index:2;display:grid;justify-items:center;gap:22px;max-width:640px}
+.emblem{width:min(84vw,460px);height:auto;aspect-ratio:1;mix-blend-mode:screen;margin-block:-9% -11%;-webkit-mask:radial-gradient(closest-side,#000 72%,transparent);mask:radial-gradient(closest-side,#000 72%,transparent)}
+.tagline{font-size:clamp(17px,2.4vw,20px);color:var(--felt);max-width:30em;text-wrap:balance}
+.meaning{font-family:var(--display);font-size:clamp(19px,2.6vw,23px);color:var(--gold-hi)}
+.doors{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:6px}
+.doors .btn{min-width:158px;min-height:56px;font-size:18px}
+.rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.emblem.rise{animation:bloom 1.5s cubic-bezier(.2,.7,.2,1) both}
+.d1{animation-delay:.75s}.d2{animation-delay:1s}.d3{animation-delay:1.2s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes bloom{from{opacity:0;transform:scale(.92);filter:blur(6px)}}
+
+/* заголовки разделов */
+.sec{padding-block:clamp(56px,9vw,104px) 0}
+.sec-head{display:grid;justify-items:center;gap:14px;text-align:center;margin-bottom:28px}
+.sec-head h2{font:400 clamp(38px,8vw,60px)/1.05 var(--display);color:var(--gold-hi);letter-spacing:.01em}
+.sec-head p{max-width:34em;color:var(--mute);text-wrap:pretty}
+
+/* лента разделов меню */
+.strip{position:sticky;top:0;z-index:20;background:rgba(11,18,32,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-block:1px solid var(--line)}
+.strip nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:0 calc(var(--pad) - 12px);max-width:1120px;margin:0 auto}
+.strip nav::-webkit-scrollbar{display:none}
+.strip a{flex:0 0 auto;padding:16px 12px 14px;color:var(--mute);text-decoration:none;font-size:15px;font-weight:500;border-bottom:2px solid transparent;white-space:nowrap;transition:color .2s,border-color .2s}
+.strip a[aria-current=true]{color:var(--gold-hi);border-bottom-color:var(--gold)}
+
+/* меню */
+.cat{padding-top:34px}
+.cat-head{position:relative;height:clamp(150px,30vw,250px);border-radius:4px;overflow:hidden;background:linear-gradient(120deg,var(--rise),var(--dusk))}
+.cat-head img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cat-head::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,18,32,.82) 0%,rgba(11,18,32,.25) 60%,transparent),linear-gradient(0deg,rgba(11,18,32,.6),transparent 55%)}
+.cat-head h3{position:absolute;z-index:1;left:clamp(16px,3vw,32px);bottom:clamp(12px,2.4vw,24px);font:400 clamp(30px,5.4vw,46px)/1 var(--display);color:var(--gold-hi)}
+.cat-note{margin-top:14px;color:var(--glade);font-size:15px}
+.rows{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:1fr;column-gap:56px}
+@media (min-width:900px){.rows{grid-template-columns:1fr 1fr}}
+.row{padding:13px 0;border-bottom:1px solid rgba(152,162,182,.14)}
+.row>.nm{display:block;margin-bottom:2px}
+.nm{font:400 21px/1.25 var(--display);color:var(--felt)}
+.ln{display:flex;align-items:center;gap:10px;min-height:44px}
+.lb{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 8px;min-width:0}
+.un{font-size:14px;color:var(--mute);white-space:nowrap}
+.row>.ln .un{font-size:15px}
+.dots{flex:1;min-width:14px;align-self:flex-end;margin-bottom:13px;border-bottom:1px dotted rgba(201,166,94,.38)}
+.pr{font-weight:500;font-variant-numeric:tabular-nums;color:var(--gold-hi);white-space:nowrap;transition:color .3s}
+.pr small{font-size:13px;font-weight:400;color:var(--mute);margin-left:3px}
+.ln.hit .pr{animation:hit .5s}
+@keyframes hit{40%{transform:scale(1.14);color:#fff}}
+.plus,.qty button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--gold-hi);font-size:21px;line-height:1;display:grid;place-items:center;flex:0 0 auto;transition:background .2s,border-color .2s,transform .15s}
+.plus:hover,.qty button:hover{background:rgba(201,166,94,.14);border-color:var(--gold)}
+.plus:active,.qty button:active{transform:scale(.9)}
+.qty{display:inline-flex;align-items:center;gap:2px;flex:0 0 auto;border-radius:999px;background:rgba(201,166,94,.12)}
+.qty button{border-color:transparent}
+.qty b{min-width:22px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+
+/* кабинки */
+.cab-ctl{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 22px;margin-bottom:26px}
+.party{display:inline-flex;align-items:center;gap:10px;color:var(--mute)}
+.party b{min-width:1.6em;text-align:center;font:400 30px/1 var(--display);color:var(--gold-hi)}
+.step{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--gold-hi);font-size:22px;line-height:1}
+.step:hover{border-color:var(--gold);background:rgba(201,166,94,.12)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{min-height:38px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--mute);font-size:15px;font-weight:500}
+.seg button[aria-pressed=true]{background:rgba(201,166,94,.18);color:var(--gold-hi)}
+.cabs{display:grid;grid-auto-flow:column;grid-auto-columns:min(78vw,320px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px var(--pad) 18px;scrollbar-width:thin;scrollbar-color:rgba(201,166,94,.4) transparent}
+@media (min-width:900px){.cabs{grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));overflow:visible;max-width:1120px;margin:0 auto;gap:22px 18px}}
+.cab{scroll-snap-align:center;display:grid;grid-template-rows:auto 1fr;gap:12px;transition:opacity .35s}
+.cab.nofit{opacity:.42}
+.shot{position:relative;display:block;width:100%;padding:0;border:0;aspect-ratio:4/5;border-radius:4px;overflow:hidden;background:var(--rise)}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.shot:hover img{transform:scale(1.04)}
+.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,18,32,.6),transparent 34%)}
+.num{position:absolute;z-index:1;top:10px;left:14px;font:400 34px/1 var(--display);color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.cab-info{display:grid;gap:4px;align-content:start}
+.cab-kind{color:var(--gold-hi);font-weight:500}
+.cab-kind span{color:var(--mute);font-weight:400}
+.cab-note{color:var(--mute);font-size:15px}
+.cab-warn{color:var(--glade);font-size:14px}
+.cab .btn{margin-top:8px;justify-self:start}
+
+/* контакты */
+footer{margin-top:clamp(64px,10vw,110px);border-top:1px solid var(--line);padding-block:44px 56px}
+.contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:26px 34px}
+.contacts dt{font-size:14px;color:var(--mute);margin-bottom:4px}
+.contacts dd{margin:0;font:400 22px/1.3 var(--display)}
+.contacts a{color:var(--gold-hi);text-decoration:none}
+.copy{margin-top:34px;font-size:14px;color:var(--mute)}
+
+/* плашка заказа */
+#bar{position:fixed;z-index:30;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translate(-50%,140%);width:min(560px,calc(100% - 24px));display:flex;align-items:center;gap:12px;padding:10px 10px 10px 20px;border-radius:999px;background:var(--rise);border:1px solid var(--line);box-shadow:0 18px 40px -14px rgba(0,0,0,.7);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+#bar.on{transform:translate(-50%,0)}
+#bar .sum{flex:1;min-width:0;display:grid;line-height:1.25}
+#bar .sum b{font-variant-numeric:tabular-nums;color:var(--gold-hi)}
+#bar .sum span{font-size:14px;color:var(--mute)}
+#bar.bump{animation:bump .4s}
+@keyframes bump{40%{box-shadow:0 0 0 6px rgba(201,166,94,.22),0 18px 40px -14px rgba(0,0,0,.7)}}
+
+/* выезжающие листы */
+dialog{border:0;padding:0;color:var(--felt)}
+dialog::backdrop{background:rgba(4,8,16,.7);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.sheet{background:var(--dusk);width:min(560px,100%);max-width:100%;max-height:92dvh;margin:auto auto 0;border-radius:20px 20px 0 0;border-top:1px solid var(--line);overflow:auto;overscroll-behavior:contain}
+.sheet[open]{animation:sheet .42s cubic-bezier(.2,.8,.2,1)}
+@keyframes sheet{from{transform:translateY(48px);opacity:0}}
+@media (min-width:700px){.sheet{margin:auto;border-radius:14px;border:1px solid var(--line)}}
+.sheet-in{padding:22px clamp(18px,5vw,28px) calc(24px + env(safe-area-inset-bottom));display:grid;gap:18px}
+.sheet-top{display:flex;align-items:center;gap:14px}
+.sheet-top h2{flex:1;font:400 30px/1.1 var(--display);color:var(--gold-hi)}
+.x{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:transparent;font-size:20px;color:var(--mute)}
+.bk-cab{display:flex;gap:14px;align-items:center}
+.bk-cab img{width:76px;height:76px;object-fit:cover;border-radius:4px}
+.bk-cab b{display:block;font:400 24px/1.1 var(--display)}
+.bk-cab span{color:var(--mute);font-size:15px}
+.fld{display:grid;gap:8px;min-width:0}
+.fld>span,.fld>label{font-size:14px;color:var(--mute)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*clamp(18px,5vw,28px));padding-inline:clamp(18px,5vw,28px)}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;min-width:62px;min-height:54px;padding:6px 12px;border-radius:12px;border:1px solid rgba(152,162,182,.28);background:transparent;display:grid;place-content:center;justify-items:center;line-height:1.2;font-variant-numeric:tabular-nums;transition:background .2s,border-color .2s,color .2s}
+.chip small{font-size:12px;color:var(--mute)}
+.chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1A1407}
+.chip[aria-pressed=true] small{color:#3E3012}
+.chip:disabled{opacity:.3;cursor:default}
+.chip.t{min-height:44px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:420px){.two{grid-template-columns:1fr}}
+input[type=text],input[type=tel],select,textarea{width:100%;min-height:50px;padding:10px 14px;border-radius:12px;border:1px solid rgba(152,162,182,.3);background:rgba(11,18,32,.5);color:var(--felt)}
+textarea{min-height:76px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+::placeholder{color:#6F7890}
+.msg{color:#F0B9A8;font-size:15px}
+.hint{color:var(--mute);font-size:14px}
+.nowa{display:grid;gap:10px;padding:14px;border:1px dashed var(--line);border-radius:12px}
+.nowa textarea{min-height:150px;font-size:14px}
+.o-list{list-style:none;margin:0;padding:0}
+.o-list li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(152,162,182,.14)}
+.o-list .o-nm{flex:1;min-width:0;line-height:1.3}
+.o-list .o-nm small{display:block;color:var(--mute);font-size:14px}
+.o-list .o-sum{min-width:4.2em;text-align:right;font-variant-numeric:tabular-nums;color:var(--gold-hi)}
+.o-total{display:flex;justify-content:space-between;align-items:baseline;font:400 26px/1 var(--display)}
+.o-total b{font:500 22px var(--text);color:var(--gold-hi);font-variant-numeric:tabular-nums}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.acts .btn.solid{flex:1 1 220px}
+#lb{background:transparent;max-width:100vw;max-height:100dvh;margin:auto}
+#lb img{max-width:min(96vw,900px);max-height:92dvh;border-radius:4px}
+#lb[open]{animation:bloom .35s cubic-bezier(.2,.7,.2,1)}
+
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .cat-head img{animation:drift linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+    @keyframes drift{from{transform:scale(1.14) translateY(-5%)}to{transform:scale(1.14) translateY(5%)}}
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
+  .orn path{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="top">
+    <span class="here" id="here" hidden></span>
+    <div class="lang" role="group" aria-label="Тил / Язык / Language">
+      <button data-lang="ky" aria-pressed="true">КЫР</button><button data-lang="ru">РУС</button><button data-lang="en">ENG</button>
+    </div>
+  </div>
+  <div class="hero-in">
+    <h1 class="sr">Салкын Төр</h1>
+    <img class="emblem rise" src="assets/logo.jpg" alt="Салкын Төр" width="591" height="591">
+    <p class="tagline rise d1" data-t="tagline">Улуттук тамактар, шашлык жана үй-бүлө, коноктор үчүн өзүнчө кабиналар.</p>
+    <p class="meaning rise d2" data-t="meaning" hidden></p>
+    <div class="doors rise d3">
+      <a class="btn solid" href="#menu" data-t="door_menu">Меню</a>
+      <a class="btn" href="#cabins" data-t="door_cabins">Кабиналар</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="sec" id="menu">
+    <div class="wrap sec-head">
+      <h2 data-t="door_menu">Меню</h2>
+      <svg class="orn" viewBox="0 0 220 30" aria-hidden="true"></svg>
+      <p data-t="menu_p"></p>
+    </div>
+    <div class="strip"><nav id="strip"></nav></div>
+    <div class="wrap" id="menu-body"></div>
+  </section>
+
+  <section class="sec" id="cabins">
+    <div class="wrap sec-head">
+      <h2 data-t="door_cabins">Кабиналар</h2>
+      <svg class="orn" viewBox="0 0 220 30" aria-hidden="true"></svg>
+      <p data-t="cabins_p"></p>
+    </div>
+    <div class="wrap cab-ctl" id="cab-ctl"></div>
+    <div class="cabs" id="cabs"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <dl class="contacts" id="contacts"></dl>
+    <p class="copy">© <span id="year"></span> <span data-brand>Салкын Төр</span></p>
+  </div>
+</footer>
+
+<div id="bar" role="region" aria-live="polite">
+  <div class="sum"><b id="bar-total"></b><span id="bar-count"></span></div>
+  <button class="btn solid small" id="bar-open" data-t="order_open">Ачуу</button>
+</div>
+
+<dialog class="sheet" id="order"><div class="sheet-in" id="order-in"></div></dialog>
+<dialog class="sheet" id="bk"><div class="sheet-in" id="bk-in"></div></dialog>
+<dialog id="lb"><img alt=""></dialog>
+
+<script>document.write('<script src="data.js?v=' + Math.floor(Date.now() / 120000) + '"><\/script>');</script>
+<script>
+const D = window.SITE_DATA, CFG = D.settings;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = v => String(v == null ? '' : v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+const LANGS = ['ky', 'ru', 'en'];
+let lang = store.get('st-lang', null); if (!LANGS.includes(lang)) lang = LANGS.includes(CFG.defaultLang) ? CFG.defaultLang : 'ky';
+const t = (k, vars) => {
+  let s = D.texts[lang] && D.texts[lang][k]; if (s == null) s = D.texts.ru[k]; if (s == null) s = '';
+  if (vars && typeof s === 'string') for (const [a, b] of Object.entries(vars)) s = s.replace('{' + a + '}', b);
+  return s;
+};
+const pick = o => (o && (o[lang] || o.ru || o.ky || o.en)) || '';
+const form = n => lang === 'ru' ? (n % 10 === 1 && n % 100 !== 11 ? 'one' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'few' : 'many') : lang === 'en' ? (n === 1 ? 'one' : 'many') : 'many';
+const count = (n, base) => n + ' ' + t(base + '_' + form(n));
+const money = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+const som = n => `${money(n)} <small>${esc(t('som'))}</small>`;
+
+// ---------- данные ----------
+const ITEMS = {};   // ключ «блюдо@вариант» -> { it, v }
+D.menu.forEach(c => c.items.forEach(it => it.v.forEach((v, i) => { ITEMS[it.id + '@' + i] = { it, v }; })));
+const CABINS = D.cabins;
+const cabin = n => CABINS.find(c => c.n === n);
+let order = store.get('st-order', {}); for (const k of Object.keys(order)) if (!ITEMS[k] || !(order[k] > 0)) delete order[k];
+const urlCabin = +new URLSearchParams(location.search).get('k');   // QR-код на столе: ?k=номер кабинки
+let myCabin = cabin(urlCabin) ? urlCabin : 0;
+let party = 4, kind = 'all';
+
+// ---------- меню ----------
+function ctl(key) {
+  const q = order[key] || 0;
+  return q ? `<span class="qty"><button data-dec aria-label="${esc(t('dec'))}">−</button><b>${q}</b><button data-inc aria-label="${esc(t('inc'))}">+</button></span>`
+           : `<button class="plus" data-inc aria-label="${esc(t('add'))}">+</button>`;
+}
+function line(it, i, solo) {
+  const v = it.v[i], key = it.id + '@' + i, unit = t('u_' + v.u);
+  const label = solo ? `<span class="nm">${esc(pick(it.name))}</span>${unit ? `<span class="un">${esc(unit)}</span>` : ''}` : `<span class="un">${esc(unit)}</span>`;
+  return `<div class="ln" data-key="${esc(key)}"><span class="lb">${label}</span><span class="dots" aria-hidden="true"></span><span class="pr">${som(v.p)}</span>${ctl(key)}</div>`;
+}
+function renderMenu() {
+  $('#strip').innerHTML = D.menu.map(c => `<a href="#cat-${esc(c.id)}" data-cat="${esc(c.id)}">${esc(pick(c.name))}</a>`).join('');
+  $('#menu-body').innerHTML = D.menu.map(c => `<section class="cat" id="cat-${esc(c.id)}">
+      <div class="cat-head">${c.img ? `<img src="${esc(c.img)}" alt="" loading="lazy" onerror="this.remove()">` : ''}<h3>${esc(pick(c.name))}</h3></div>
+      ${c.note ? `<p class="cat-note">${esc(pick(c.note))}</p>` : ''}
+      <ul class="rows">${c.items.map(it => `<li class="row">${it.v.length > 1 ? `<span class="nm">${esc(pick(it.name))}</span>${it.v.map((v, i) => line(it, i, false)).join('')}` : line(it, 0, true)}</li>`).join('')}</ul>
+    </section>`).join('');
+  spy();
+}
+function updateLine(key, hit) {
+  const el = $$('.ln').find(e => e.dataset.key === key); if (!el) return;
+  el.lastElementChild.outerHTML = ctl(key);
+  if (hit) { el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit'); }
+}
+
+// ---------- заказ ----------
+const totals = () => Object.entries(order).reduce((a, [k, q]) => { a.n += q; a.sum += q * ITEMS[k].v.p; return a; }, { n: 0, sum: 0 });
+function renderBar(bump) {
+  const { n, sum } = totals(), bar = $('#bar');
+  $('#bar-total').innerHTML = som(sum); $('#bar-count').textContent = count(n, 'dish');
+  bar.classList.toggle('on', n > 0); document.body.classList.toggle('has-order', n > 0);
+  if (bump && n) { bar.classList.remove('bump'); void bar.offsetWidth; bar.classList.add('bump'); }
+}
+function setQty(key, q) {
+  if (q > 0) order[key] = Math.min(q, 99); else delete order[key];
+  store.set('st-order', order); updateLine(key, q > 0); renderBar(true);
+  if ($('#order').open) renderOrder();
+}
+const lineName = k => { const { it, v } = ITEMS[k], u = t('u_' + v.u); return pick(it.name) + (it.v.length > 1 && u ? ` (${u})` : ''); };
+function renderOrder() {
+  const keys = Object.keys(order), { sum } = totals(), keep = { note: ($('#o-note') || {}).value || '' };
+  $('#order-in').innerHTML = `<div class="sheet-top"><h2>${esc(t('order_h'))}</h2><button class="x" data-close aria-label="${esc(t('close'))}">✕</button></div>` + (keys.length ? `
+    <ul class="o-list">${keys.map(k => `<li data-key="${esc(k)}"><span class="o-nm">${esc(pick(ITEMS[k].it.name))}<small>${esc([ITEMS[k].it.v.length > 1 || ITEMS[k].v.u ? t('u_' + ITEMS[k].v.u) : '', money(ITEMS[k].v.p) + ' ' + t('som')].filter(Boolean).join(', '))}</small></span>${ctl(k)}<span class="o-sum">${money(order[k] * ITEMS[k].v.p)}</span></li>`).join('')}</ul>
+    <div class="o-total"><span>${esc(t('total'))}</span><b>${som(sum)}</b></div>
+    <div class="two">
+      <label class="fld"><span>${esc(t('order_cabin'))}</span><select id="o-cabin"><option value="0">${esc(t('order_cabin_none'))}</option>${CABINS.map(c => `<option value="${c.n}" ${c.n === myCabin ? 'selected' : ''}>№ ${c.n}</option>`).join('')}</select></label>
+      <label class="fld"><span>${esc(t('m_note'))}</span><input type="text" id="o-note" placeholder="${esc(t('order_note_ph'))}" value="${esc(keep.note)}"></label>
+    </div>
+    <div class="acts"><button class="btn solid" id="o-send">${esc(t('order_send'))}</button><button class="btn quiet" id="o-clear">${esc(t('clear'))}</button></div>
+    <p class="hint">${esc(t('order_hint'))}</p><div id="o-fallback"></div>` : `<p class="hint">${esc(t('order_empty'))}</p>`);
+}
+function orderMessage() {
+  const rows = Object.keys(order).map((k, i) => `${i + 1}. ${lineName(k)} × ${order[k]} — ${money(order[k] * ITEMS[k].v.p)} ${t('som')}`);
+  const note = $('#o-note').value.trim();
+  return [t('msg_order'), myCabin ? `${t('m_cabin')}: № ${myCabin}` : '', '', ...rows, '', `${t('total')}: ${money(totals().sum)} ${t('som')}`, note ? `${t('m_note')}: ${note}` : ''].filter((l, i, a) => l !== '' || (a[i - 1] !== '' && i)).join('\n').trim();
+}
+
+// ---------- кабинки ----------
+function renderCabCtl() {
+  $('#cab-ctl').innerHTML = `<div class="party"><span>${esc(t('we_are'))}</span><button class="step" data-party="-1" aria-label="${esc(t('dec'))}">−</button><b id="party-n">${party}</b><button class="step" data-party="1" aria-label="${esc(t('inc'))}">+</button><span id="party-w">${esc(t('ppl_' + form(party)))}</span></div>
+    <div class="seg" role="group">${[['all', t('all')], ['tapchan', t('kind_tapchan')], ['table', t('kind_table')]].map(([k, n]) => `<button data-kind="${k}" aria-pressed="${kind === k}">${esc(n)}</button>`).join('')}</div>`;
+}
+function renderCabs() {
+  const list = CABINS.filter(c => kind === 'all' || c.kind === kind).map(c => ({ c, fit: c.seats >= party })).sort((a, b) => b.fit - a.fit || a.c.seats - b.c.seats || a.c.n - b.c.n);
+  $('#cabs').innerHTML = list.map(({ c, fit }) => `<article class="cab ${fit ? '' : 'nofit'}">
+      <button class="shot" data-photo="${esc(c.img)}" aria-label="${esc(t('photo'))}: № ${c.n}"><span class="num">№ ${c.n}</span><img src="${esc(c.thumb || c.img)}" alt="" loading="lazy"></button>
+      <div class="cab-info"><div class="cab-kind">${esc(t('kind_' + c.kind))} <span>${esc(t('seats', { n: c.seats }))}</span></div>
+        <div class="cab-note">${esc(pick(c.note))}</div>${fit ? '' : `<div class="cab-warn">${esc(t('nofit'))}</div>`}
+        <button class="btn small ${fit ? 'solid' : ''}" data-book="${c.n}">${esc(t('book'))}</button></div>
+    </article>`).join('');
+}
+
+// ---------- бронь ----------
+const pad = n => String(n).padStart(2, '0');
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const mins = s => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
+let bk = null;
+function slots() {
+  const out = []; for (let m = mins(CFG.bookFrom || '10:00'); m <= mins(CFG.bookTo || '22:00'); m += 30) out.push(pad(Math.floor(m / 60)) + ':' + pad(m % 60));
+  return out;
+}
+function openBooking(n) {
+  const c = cabin(n), now = new Date(), guest = store.get('st-guest', {});
+  bk = { n, date: iso(now), time: '', guests: Math.min(Math.max(party, 1), c.seats) };
+  const days = Array.from({ length: CFG.bookDays || 14 }, (_, i) => { const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i); return d; });
+  $('#bk-in').innerHTML = `<div class="sheet-top"><h2>${esc(t('bk_h'))}</h2><button class="x" data-close aria-label="${esc(t('close'))}">✕</button></div>
+    <div class="bk-cab"><img src="${esc(c.thumb || c.img)}" alt=""><div><b>№ ${c.n}</b><span>${esc(t('kind_' + c.kind))}, ${esc(t('seats', { n: c.seats }))}</span></div></div>
+    <div class="fld"><span>${esc(t('bk_date'))}</span><div class="chips">${days.map((d, i) => `<button class="chip" data-date="${iso(d)}" aria-pressed="${i === 0}"><small>${esc(i === 0 ? t('today') : i === 1 ? t('tomorrow') : t('wd')[d.getDay()])}</small>${d.getDate()} ${esc(t('mon')[d.getMonth()].slice(0, 3))}</button>`).join('')}</div></div>
+    <div class="fld"><span>${esc(t('bk_time'))}</span><div class="chips" id="bk-times">${slots().map(s => `<button class="chip t" data-time="${s}" aria-pressed="false">${s}</button>`).join('')}</div></div>
+    <div class="fld"><span>${esc(t('bk_guests'))}</span><div class="party"><button class="step" data-guests="-1" aria-label="${esc(t('dec'))}">−</button><b id="bk-guests">${bk.guests}</b><button class="step" data-guests="1" aria-label="${esc(t('inc'))}">+</button><span class="hint" id="bk-cap"></span></div></div>
+    <div class="two">
+      <label class="fld"><span>${esc(t('bk_name'))}</span><input type="text" id="bk-name" autocomplete="name" value="${esc(guest.name || '')}"></label>
+      <label class="fld"><span>${esc(t('bk_phone'))}</span><input type="tel" id="bk-phone" autocomplete="tel" inputmode="tel" value="${esc(guest.phone || '')}"></label>
+    </div>
+    <label class="fld"><span>${esc(t('bk_comment'))}</span><textarea id="bk-comment" placeholder="${esc(t('bk_comment_ph'))}"></textarea></label>
+    <p class="msg" id="bk-msg" role="alert" hidden></p>
+    <button class="btn solid" id="bk-send">${esc(t('bk_send'))}</button>
+    <p class="hint">${esc(t('bk_note'))}</p><div id="bk-fallback"></div>`;
+  markTimes(); $('#bk').showModal();
+  const box = $('#bk-times'), first = $$('.chip', box).find(b => !b.disabled);   // лента времени сразу показывает ближайшее доступное
+  if (first) box.scrollLeft += first.getBoundingClientRect().left - box.getBoundingClientRect().left - 24;
+}
+function markTimes() {   // сегодня нельзя выбрать время, которое уже прошло
+  const now = new Date(), today = bk.date === iso(now), cur = now.getHours() * 60 + now.getMinutes() + 30;
+  $$('#bk-times .chip').forEach(b => { b.disabled = today && mins(b.dataset.time) < cur; if (b.disabled && bk.time === b.dataset.time) bk.time = ''; b.setAttribute('aria-pressed', bk.time === b.dataset.time); });
+}
+function bookingMessage() {
+  const c = cabin(bk.n), [y, m, d] = bk.date.split('-').map(Number), wd = t('wd')[new Date(y, m - 1, d).getDay()];
+  const name = $('#bk-name').value.trim(), phone = $('#bk-phone').value.trim(), note = $('#bk-comment').value.trim();
+  return [t('msg_book'), '', `${t('m_cabin')}: № ${c.n} (${t('kind_' + c.kind)}, ${t('seats', { n: c.seats })})`, `${t('m_date')}: ${pad(d)}.${pad(m)}.${y} (${wd})`, `${t('m_time')}: ${bk.time}`,
+    `${t('m_guests')}: ${bk.guests}`, `${t('m_name')}: ${name}`, phone ? `${t('m_phone')}: ${phone}` : '', note ? `${t('m_comment')}: ${note}` : ''].filter((l, i) => l !== '' || i === 1).join('\n');
+}
+function send(msg, fallbackEl) {
+  const num = String(CFG.whatsapp || '').replace(/\D/g, '');
+  if (num) { window.open(`https://wa.me/${num}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener'); return; }
+  fallbackEl.innerHTML = `<div class="nowa"><p class="hint">${esc(t('no_wa'))}</p><textarea readonly>${esc(msg)}</textarea><button class="btn small" data-copy>${esc(t('copy'))}</button></div>`;
+  fallbackEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+
+// ---------- язык и общие подписи ----------
+function applyLang() {
+  document.documentElement.lang = lang; document.title = t('title');
+  $('meta[name=description]').setAttribute('content', t('meta'));
+  $$('[data-t]').forEach(e => { const v = t(e.dataset.t); e.textContent = v; if (e.classList.contains('meaning')) e.hidden = !v; });
+  $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+  $$('[data-brand]').forEach(e => { e.textContent = CFG.brand; });
+  const here = $('#here'); here.hidden = !myCabin; here.textContent = t('here', { n: myCabin });
+  const num = String(CFG.whatsapp || '').replace(/\D/g, ''), rows = [];
+  if (CFG.phone) rows.push([t('phone_l'), `<a href="tel:${esc(CFG.phoneIntl || CFG.phone)}">${esc(CFG.phone)}</a>`]);
+  if (num) rows.push(['WhatsApp', `<a href="https://wa.me/${num}" target="_blank" rel="noopener">${esc(t('wa_write'))}</a>`]);
+  if (pick(CFG.address)) rows.push([t('addr_l'), esc(pick(CFG.address))]);
+  if (pick(CFG.hours)) rows.push([t('hours_l'), esc(pick(CFG.hours))]);
+  $('#contacts').innerHTML = rows.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${b}</dd></div>`).join('');
+  renderMenu(); renderCabCtl(); renderCabs(); renderBar(false);
+  if ($('#order').open) renderOrder();
+  if ($('#bk').open) { const n = bk.n; $('#bk').close(); openBooking(n); }
+}
+
+// ---------- подсветка текущего раздела в ленте ----------
+let spyT = 0;
+function spy() {
+  const y = innerHeight * .3; let cur = D.menu[0].id;
+  for (const c of D.menu) { const el = $('#cat-' + c.id); if (el && el.getBoundingClientRect().top <= y) cur = c.id; }
+  const nav = $('#strip');   // ленту двигаем только вбок: scrollIntoView прокрутил бы всю страницу
+  $$('a', nav).forEach(a => { const on = a.dataset.cat === cur; if (on && a.getAttribute('aria-current') !== 'true') nav.scrollTo({ left: a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' }); a.setAttribute('aria-current', on); });
+}
+addEventListener('scroll', () => { if (!spyT) spyT = setTimeout(() => { spyT = 0; const r = $('#menu').getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) spy(); }, 120); }, { passive: true });
+
+// ---------- события ----------
+document.addEventListener('click', e => {
+  const el = e.target.closest('button, a, dialog'); if (!el) return;
+  if (el.dataset.lang) { lang = el.dataset.lang; store.set('st-lang', lang); applyLang(); return; }
+  if (el.hasAttribute('data-inc') || el.hasAttribute('data-dec')) { const key = el.closest('[data-key]').dataset.key; setQty(key, (order[key] || 0) + (el.hasAttribute('data-inc') ? 1 : -1)); return; }
+  if (el.dataset.party) { party = Math.min(30, Math.max(1, party + +el.dataset.party)); $('#party-n').textContent = party; $('#party-w').textContent = t('ppl_' + form(party)); renderCabs(); return; }
+  if (el.dataset.kind) { kind = el.dataset.kind; renderCabCtl(); renderCabs(); return; }
+  if (el.dataset.book) { openBooking(+el.dataset.book); return; }
+  if (el.dataset.photo) { $('#lb img').src = el.dataset.photo; $('#lb').showModal(); return; }
+  if (el.id === 'bar-open') { renderOrder(); $('#order').showModal(); return; }
+  if (el.hasAttribute('data-close')) { el.closest('dialog').close(); return; }
+  if (el.id === 'o-clear') { const keys = Object.keys(order); order = {}; store.set('st-order', order); keys.forEach(k => updateLine(k)); renderBar(false); renderOrder(); return; }
+  if (el.id === 'o-send') { send(orderMessage(), $('#o-fallback')); return; }
+  if (el.dataset.date) { bk.date = el.dataset.date; $$('[data-date]').forEach(b => b.setAttribute('aria-pressed', b === el)); markTimes(); return; }
+  if (el.dataset.time) { bk.time = el.dataset.time; markTimes(); $('#bk-msg').hidden = true; return; }
+  if (el.dataset.guests) {
+    const c = cabin(bk.n); bk.guests = Math.min(c.seats, Math.max(1, bk.guests + +el.dataset.guests)); $('#bk-guests').textContent = bk.guests;
+    $('#bk-cap').textContent = bk.guests === c.seats && +el.dataset.guests > 0 ? t('bk_over', { n: c.seats }) : ''; return;
+  }
+  if (el.id === 'bk-send') {
+    const name = $('#bk-name').value.trim(), msg = $('#bk-msg'), bad = !bk.time ? t('bk_need_time') : !name ? t('bk_need_name') : '';
+    msg.textContent = bad; msg.hidden = !bad; if (bad) { msg.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+    store.set('st-guest', { name, phone: $('#bk-phone').value.trim() });
+    send(bookingMessage(), $('#bk-fallback')); return;
+  }
+  if (el.hasAttribute('data-copy')) { const ta = el.previousElementSibling; ta.select(); (navigator.clipboard ? navigator.clipboard.writeText(ta.value) : Promise.reject()).catch(() => document.execCommand('copy')); el.textContent = t('copied'); return; }
+  if (el.tagName === 'DIALOG' && e.target === el) el.close();   // клик по затемнению
+});
+document.addEventListener('change', e => { if (e.target.id === 'o-cabin') { myCabin = +e.target.value; applyHere(); } });
+function applyHere() { const here = $('#here'); here.hidden = !myCabin; here.textContent = t('here', { n: myCabin }); }
+$('#lb').addEventListener('click', () => $('#lb').close());
+
+// ---------- небо первого экрана: золотая пыль, как на логотипе ----------
+(function sky() {
+  const c = $('#sky'), x = c.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w = 0, h = 0, ps = [], raf = 0, seen = true, drift = 0, aim = 0;
+  const mk = any => ({ x: Math.random() * w, y: any ? Math.random() * h : h + 6, r: Math.random() * 1.5 + .35, vy: -(Math.random() * .16 + .03), vx: (Math.random() - .5) * .08, ph: Math.random() * 6.28, sp: Math.random() * .02 + .006,
+    c: Math.random() < .62 ? '235,205,140' : Math.random() < .5 ? '150,185,255' : '255,255,255' });
+  function size() {
+    const dpr = Math.min(devicePixelRatio || 1, 2); w = c.clientWidth; h = c.clientHeight; c.width = w * dpr; c.height = h * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ps = Array.from({ length: Math.round(Math.min(120, w * h / 8500)) }, () => mk(true)); if (still) frame();
+  }
+  function frame() {
+    x.clearRect(0, 0, w, h); drift += (aim - drift) * .04;
+    for (const p of ps) {
+      p.x += p.vx + drift * p.r * .5; p.y += p.vy; p.ph += p.sp;
+      if (p.y < -6 || p.x < -6 || p.x > w + 6) Object.assign(p, mk(false));
+      const a = .22 + .62 * (.5 + .5 * Math.sin(p.ph));
+      x.beginPath(); x.arc(p.x, p.y, p.r, 0, 6.28); x.fillStyle = `rgba(${p.c},${a})`; x.fill();
+      if (p.r > 1.5) { x.beginPath(); x.arc(p.x, p.y, p.r * 3.2, 0, 6.28); x.fillStyle = `rgba(${p.c},${a * .1})`; x.fill(); }
+    }
+    raf = !still && seen && !document.hidden ? requestAnimationFrame(frame) : 0;
+  }
+  const wake = () => { if (!raf && !still) raf = requestAnimationFrame(frame); };
+  addEventListener('resize', size); size();
+  new IntersectionObserver(es => { seen = es[0].isIntersecting; wake(); }).observe(c);
+  document.addEventListener('visibilitychange', wake);
+  addEventListener('pointermove', e => { aim = (e.clientX / innerWidth - .5) * .6; }, { passive: true });
+  wake();
+})();
+// орнамент «кочкор мүйүз»: контур прорисовывается, когда заголовок появляется на экране
+const ORN = ['M4 15H78c11 0 17-5 17-10s-8-5-8 0 4 5 7 3', 'M78 15c11 0 17 5 17 10s-8 5-8 0 4-5 7-3', 'M110 7l8 8-8 8-8-8z', 'M216 15H142c-11 0-17-5-17-10s8-5 8 0-4 5-7 3', 'M142 15c-11 0-17 5-17 10s8 5 8 0-4-5-7-3'];
+$$('.orn').forEach(o => { o.innerHTML = ORN.map(d => `<path pathLength="1" d="${d}"/>`).join(''); });
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .6 });
+$$('.orn').forEach(o => io.observe(o));
+
+$('#year').textContent = new Date().getFullYear();
+applyLang();
+</script>
+</body>
+</html>
