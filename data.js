@@ -1,15 +1,15 @@
-// Данные сайта «Салкын Төр»: меню, цены, кабинки и тексты на трёх языках.
+// Данные сайта «Салкын Төр»: меню, цены, кабинки и тексты. Этот файл меняет админ-панель (admin.html) — вручную лучше не править.
 window.SITE_DATA = {
  "version": 1,
  "settings": {
   "brand": "Салкын Төр",
-  "phone": "",
-  "phoneIntl": "",
-  "whatsapp": "",
+  "phone": "0557 55 00 75",
+  "phoneIntl": "+996557550075",
+  "whatsapp": "996557550075",
   "address": {
-   "ky": "",
-   "ru": "",
-   "en": ""
+   "ky": "Нургазиев көч., 102",
+   "ru": "ул. Нургазиева, 102",
+   "en": "102 Nurgaziev St"
   },
   "hours": {
    "ky": "",
@@ -122,7 +122,8 @@ window.SITE_DATA = {
     "октябрь",
     "ноябрь",
     "декабрь"
-   ]
+   ],
+   "admin_link": "Администратор үчүн кирүү"
   },
   "ru": {
    "title": "Салкын Төр — меню и бронь кабинок",
@@ -224,7 +225,8 @@ window.SITE_DATA = {
     "октября",
     "ноября",
     "декабря"
-   ]
+   ],
+   "admin_link": "Вход для администратора"
   },
   "en": {
    "title": "Salkyn Tör — menu and room booking",
@@ -326,7 +328,8 @@ window.SITE_DATA = {
     "October",
     "November",
     "December"
-   ]
+   ],
+   "admin_link": "Admin login"
   }
  },
  "menu": [
@@ -1277,7 +1280,7 @@ window.SITE_DATA = {
  ],
  "cabins": [
   {
-   "n": 1,
+   "n": 0,
    "img": "assets/cabins/paris.webp",
    "thumb": "assets/cabins/paris-s.webp",
    "kind": "table",
@@ -1289,7 +1292,7 @@ window.SITE_DATA = {
    }
   },
   {
-   "n": 2,
+   "n": 1,
    "img": "assets/cabins/violet.webp",
    "thumb": "assets/cabins/violet-s.webp",
    "kind": "table",
@@ -1301,7 +1304,7 @@ window.SITE_DATA = {
    }
   },
   {
-   "n": 3,
+   "n": 2,
    "img": "assets/cabins/white.webp",
    "thumb": "assets/cabins/white-s.webp",
    "kind": "table",
@@ -1313,7 +1316,7 @@ window.SITE_DATA = {
    }
   },
   {
-   "n": 4,
+   "n": 3,
    "img": "assets/cabins/shyrdak.webp",
    "thumb": "assets/cabins/shyrdak-s.webp",
    "kind": "tapchan",
@@ -1325,7 +1328,7 @@ window.SITE_DATA = {
    }
   },
   {
-   "n": 5,
+   "n": 4,
    "img": "assets/cabins/alatoo.webp",
    "thumb": "assets/cabins/alatoo-s.webp",
    "kind": "tapchan",
@@ -1337,7 +1340,7 @@ window.SITE_DATA = {
    }
   },
   {
-   "n": 6,
+   "n": 5,
    "img": "assets/cabins/small-color.webp",
    "thumb": "assets/cabins/small-color-s.webp",
    "kind": "tapchan",

@@ -69,14 +69,14 @@ function card(url, cab) {
   return `<div class="card"><h2>${esc(D.settings.brand)}</h2><div class="rule"></div><div class="what">Меню</div>
     <div class="qr">${svg(url)}</div>
     <div class="how">Камераны QR-кодго багыттаңыз<br>Наведите камеру телефона на код</div>
-    ${cab ? `<div class="cab">№ ${cab}</div>` : ''}<div class="url">${esc(url)}</div></div>`;
+    ${cab != null ? `<div class="cab">№ ${cab}</div>` : ''}<div class="url">${esc(url)}</div></div>`;
 }
 function render() {
   let b = base.value.trim(); if (b && !/^https?:\/\//.test(b)) b = 'https://' + b;
   if (b && !b.endsWith('/') && !/\.html?$/.test(b)) b += '/';
   document.getElementById('warn').hidden = !/^https?:\/\/(localhost|127\.|\[::1\])/.test(b);
   if (!b) { sheet.innerHTML = ''; return; }
-  sheet.innerHTML = card(b) + D.cabins.map(c => card(b + '?k=' + c.n, c.n)).join('');
+  sheet.innerHTML = card(b) + D.cabins.filter(c => !c.hidden).map(c => card(b + '?k=' + c.n, c.n)).join('');
 }
 base.addEventListener('input', () => { try { localStorage.setItem('st-qr-base', base.value.trim()); } catch (e) {} render(); });
 document.getElementById('print').addEventListener('click', () => print());

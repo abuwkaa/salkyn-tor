@@ -138,6 +138,8 @@ footer{margin-top:clamp(64px,10vw,110px);border-top:1px solid var(--line);paddin
 .contacts dd{margin:0;font:400 22px/1.3 var(--display)}
 .contacts a{color:var(--gold-hi);text-decoration:none}
 .copy{margin-top:34px;font-size:14px;color:var(--mute)}
+.copy a{color:inherit;text-underline-offset:3px;white-space:nowrap}
+.copy a:hover{color:var(--gold-hi)}
 
 /* плашка заказа */
 #bar{position:fixed;z-index:30;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translate(-50%,140%);width:min(560px,calc(100% - 24px));display:flex;align-items:center;gap:12px;padding:10px 10px 10px 20px;border-radius:999px;background:var(--rise);border:1px solid var(--line);box-shadow:0 18px 40px -14px rgba(0,0,0,.7);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
@@ -255,7 +257,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
 <footer>
   <div class="wrap">
     <dl class="contacts" id="contacts"></dl>
-    <p class="copy">© <span id="year"></span> <span data-brand>Салкын Төр</span></p>
+    <p class="copy">© <span id="year"></span> <span data-brand>Салкын Төр</span>, <a href="admin.html" rel="nofollow" data-t="admin_link">Администратор үчүн кирүү</a></p>
   </div>
 </footer>
 
@@ -291,13 +293,15 @@ const money = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 const som = n => `${money(n)} <small>${esc(t('som'))}</small>`;
 
 // ---------- данные ----------
+// скрытые в панели разделы, блюда и кабинки на сайт не попадают
+const MENU = D.menu.filter(c => !c.hidden).map(c => ({ ...c, items: c.items.filter(i => !i.hidden && i.v && i.v.length) })).filter(c => c.items.length);
 const ITEMS = {};   // ключ «блюдо@вариант» -> { it, v }
-D.menu.forEach(c => c.items.forEach(it => it.v.forEach((v, i) => { ITEMS[it.id + '@' + i] = { it, v }; })));
-const CABINS = D.cabins;
+MENU.forEach(c => c.items.forEach(it => it.v.forEach((v, i) => { ITEMS[it.id + '@' + i] = { it, v }; })));
+const CABINS = D.cabins.filter(c => !c.hidden);
 const cabin = n => CABINS.find(c => c.n === n);
 let order = store.get('st-order', {}); for (const k of Object.keys(order)) if (!ITEMS[k] || !(order[k] > 0)) delete order[k];
-const urlCabin = +new URLSearchParams(location.search).get('k');   // QR-код на столе: ?k=номер кабинки
-let myCabin = cabin(urlCabin) ? urlCabin : 0;
+const urlK = new URLSearchParams(location.search).get('k');   // QR-код на столе: ?k=номер кабинки (бывает и 0)
+let myCabin = urlK !== null && urlK !== '' && cabin(+urlK) ? +urlK : null;
 let party = 4, kind = 'all';
 
 // ---------- меню ----------
@@ -312,10 +316,10 @@ function line(it, i, solo) {
   return `<div class="ln" data-key="${esc(key)}"><span class="lb">${label}</span><span class="dots" aria-hidden="true"></span><span class="pr">${som(v.p)}</span>${ctl(key)}</div>`;
 }
 function renderMenu() {
-  $('#strip').innerHTML = D.menu.map(c => `<a href="#cat-${esc(c.id)}" data-cat="${esc(c.id)}">${esc(pick(c.name))}</a>`).join('');
-  $('#menu-body').innerHTML = D.menu.map(c => `<section class="cat" id="cat-${esc(c.id)}">
+  $('#strip').innerHTML = MENU.map(c => `<a href="#cat-${esc(c.id)}" data-cat="${esc(c.id)}">${esc(pick(c.name))}</a>`).join('');
+  $('#menu-body').innerHTML = MENU.map(c => `<section class="cat" id="cat-${esc(c.id)}">
       <div class="cat-head">${c.img ? `<img src="${esc(c.img)}" alt="" loading="lazy" onerror="this.remove()">` : ''}<h3>${esc(pick(c.name))}</h3></div>
-      ${c.note ? `<p class="cat-note">${esc(pick(c.note))}</p>` : ''}
+      ${pick(c.note) ? `<p class="cat-note">${esc(pick(c.note))}</p>` : ''}
       <ul class="rows">${c.items.map(it => `<li class="row">${it.v.length > 1 ? `<span class="nm">${esc(pick(it.name))}</span>${it.v.map((v, i) => line(it, i, false)).join('')}` : line(it, 0, true)}</li>`).join('')}</ul>
     </section>`).join('');
   spy();
@@ -346,7 +350,7 @@ function renderOrder() {
     <ul class="o-list">${keys.map(k => `<li data-key="${esc(k)}"><span class="o-nm">${esc(pick(ITEMS[k].it.name))}<small>${esc([ITEMS[k].it.v.length > 1 || ITEMS[k].v.u ? t('u_' + ITEMS[k].v.u) : '', money(ITEMS[k].v.p) + ' ' + t('som')].filter(Boolean).join(', '))}</small></span>${ctl(k)}<span class="o-sum">${money(order[k] * ITEMS[k].v.p)}</span></li>`).join('')}</ul>
     <div class="o-total"><span>${esc(t('total'))}</span><b>${som(sum)}</b></div>
     <div class="two">
-      <label class="fld"><span>${esc(t('order_cabin'))}</span><select id="o-cabin"><option value="0">${esc(t('order_cabin_none'))}</option>${CABINS.map(c => `<option value="${c.n}" ${c.n === myCabin ? 'selected' : ''}>№ ${c.n}</option>`).join('')}</select></label>
+      <label class="fld"><span>${esc(t('order_cabin'))}</span><select id="o-cabin"><option value="">${esc(t('order_cabin_none'))}</option>${CABINS.map(c => `<option value="${c.n}" ${c.n === myCabin ? 'selected' : ''}>№ ${c.n}</option>`).join('')}</select></label>
       <label class="fld"><span>${esc(t('m_note'))}</span><input type="text" id="o-note" placeholder="${esc(t('order_note_ph'))}" value="${esc(keep.note)}"></label>
     </div>
     <div class="acts"><button class="btn solid" id="o-send">${esc(t('order_send'))}</button><button class="btn quiet" id="o-clear">${esc(t('clear'))}</button></div>
@@ -355,7 +359,7 @@ function renderOrder() {
 function orderMessage() {
   const rows = Object.keys(order).map((k, i) => `${i + 1}. ${lineName(k)} × ${order[k]} — ${money(order[k] * ITEMS[k].v.p)} ${t('som')}`);
   const note = $('#o-note').value.trim();
-  return [t('msg_order'), myCabin ? `${t('m_cabin')}: № ${myCabin}` : '', '', ...rows, '', `${t('total')}: ${money(totals().sum)} ${t('som')}`, note ? `${t('m_note')}: ${note}` : ''].filter((l, i, a) => l !== '' || (a[i - 1] !== '' && i)).join('\n').trim();
+  return [t('msg_order'), myCabin != null ? `${t('m_cabin')}: № ${myCabin}` : '', '', ...rows, '', `${t('total')}: ${money(totals().sum)} ${t('som')}`, note ? `${t('m_note')}: ${note}` : ''].filter((l, i, a) => l !== '' || (a[i - 1] !== '' && i)).join('\n').trim();
 }
 
 // ---------- кабинки ----------
@@ -424,10 +428,10 @@ function send(msg, fallbackEl) {
 function applyLang() {
   document.documentElement.lang = lang; document.title = t('title');
   $('meta[name=description]').setAttribute('content', t('meta'));
-  $$('[data-t]').forEach(e => { const v = t(e.dataset.t); e.textContent = v; if (e.classList.contains('meaning')) e.hidden = !v; });
+  $$('[data-t]').forEach(e => { const v = t(e.dataset.t), m = e.classList.contains('meaning'); if (v || m) e.textContent = v; if (m) e.hidden = !v; });
   $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
   $$('[data-brand]').forEach(e => { e.textContent = CFG.brand; });
-  const here = $('#here'); here.hidden = !myCabin; here.textContent = t('here', { n: myCabin });
+  applyHere();
   const num = String(CFG.whatsapp || '').replace(/\D/g, ''), rows = [];
   if (CFG.phone) rows.push([t('phone_l'), `<a href="tel:${esc(CFG.phoneIntl || CFG.phone)}">${esc(CFG.phone)}</a>`]);
   if (num) rows.push(['WhatsApp', `<a href="https://wa.me/${num}" target="_blank" rel="noopener">${esc(t('wa_write'))}</a>`]);
@@ -442,8 +446,9 @@ function applyLang() {
 // ---------- подсветка текущего раздела в ленте ----------
 let spyT = 0;
 function spy() {
-  const y = innerHeight * .3; let cur = D.menu[0].id;
-  for (const c of D.menu) { const el = $('#cat-' + c.id); if (el && el.getBoundingClientRect().top <= y) cur = c.id; }
+  if (!MENU.length) return;
+  const y = innerHeight * .3; let cur = MENU[0].id;
+  for (const c of MENU) { const el = $('#cat-' + c.id); if (el && el.getBoundingClientRect().top <= y) cur = c.id; }
   const nav = $('#strip');   // ленту двигаем только вбок: scrollIntoView прокрутил бы всю страницу
   $$('a', nav).forEach(a => { const on = a.dataset.cat === cur; if (on && a.getAttribute('aria-current') !== 'true') nav.scrollTo({ left: a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' }); a.setAttribute('aria-current', on); });
 }
@@ -477,8 +482,8 @@ document.addEventListener('click', e => {
   if (el.hasAttribute('data-copy')) { const ta = el.previousElementSibling; ta.select(); (navigator.clipboard ? navigator.clipboard.writeText(ta.value) : Promise.reject()).catch(() => document.execCommand('copy')); el.textContent = t('copied'); return; }
   if (el.tagName === 'DIALOG' && e.target === el) el.close();   // клик по затемнению
 });
-document.addEventListener('change', e => { if (e.target.id === 'o-cabin') { myCabin = +e.target.value; applyHere(); } });
-function applyHere() { const here = $('#here'); here.hidden = !myCabin; here.textContent = t('here', { n: myCabin }); }
+document.addEventListener('change', e => { if (e.target.id === 'o-cabin') { myCabin = e.target.value === '' ? null : +e.target.value; applyHere(); } });
+function applyHere() { const here = $('#here'); here.hidden = myCabin == null; here.textContent = myCabin == null ? '' : t('here', { n: myCabin }); }
 $('#lb').addEventListener('click', () => $('#lb').close());
 
 // ---------- небо первого экрана: золотая пыль, как на логотипе ----------
