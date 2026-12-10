@@ -6,29 +6,39 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Салкын Төр — панель управления</title>
 <link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alice&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#F7F1E6;--card:#FFFCF6;--line:#E6D9C2;--ink:#1B1714;--muted:#6A6056;--red:#B8322A;--green:#1F8A4C;--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+/* Оформление как у сайта: бумага, тень листвы, абрикос; кнопки с углами «листом». */
+:root{--paper:#FAF3E6;--card:#FFFAF0;--line:#E3D9C3;--ink:#11261F;--muted:#5C6F63;--red:#A8371A;--green:#2F6B55;--shade:#17382F;--apricot:#E8923A;--cream:#FFF6E4;--display:'Alice',Georgia,serif;--sans:'Golos Text',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--leafr:18px 5px 18px 5px}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--sans)}
 button,input,select,textarea{font:inherit;color:inherit}
 h1,h2,h3{margin:0}
+h1,h2{font-family:var(--display);font-weight:400;color:var(--shade)}
+:focus-visible{outline:2px solid var(--apricot);outline-offset:2px}
+a{color:var(--green);text-underline-offset:3px}
+input[type=checkbox],input[type=radio]{accent-color:var(--green)}
 .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;cursor:pointer;font-weight:700;text-decoration:none;white-space:nowrap}
-.btn.primary{background:var(--ink);color:var(--paper)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 18px;border-radius:var(--leafr);border:1.5px solid var(--shade);background:transparent;color:var(--shade);cursor:pointer;font-weight:600;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s,transform .15s}
+.btn:not(:disabled):active{transform:scale(.97)}
+.btn.primary{background:var(--shade);color:var(--cream)}
 .btn.green{background:var(--green);border-color:var(--green);color:#fff}
 .btn.danger{border-color:var(--red);color:var(--red)}
-.btn.small{min-height:36px;padding:0 12px;font-size:13px}
+.btn.small{min-height:36px;padding:0 12px;font-size:13px;border-radius:14px 4px 14px 4px}
 .btn:disabled{opacity:.45;cursor:default}
 .field{display:block;margin:0}
 .field>span{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px}
 input[type=text],input[type=tel],input[type=number],input[type=password],select,textarea{width:100%;min-height:42px;padding:8px 12px;border:1.5px solid #D8C8AC;border-radius:10px;background:#fff}
 textarea{min-height:64px;resize:vertical}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--shade);box-shadow:0 0 0 3px rgba(47,107,85,.18)}
 .hint{font-size:12.5px;color:var(--muted)}
 
 /* вход */
-#login{max-width:560px;margin:6vh auto;padding:28px;background:var(--card);border:1px solid var(--line);border-radius:18px}
-#login h1{font-size:24px;margin-bottom:6px}
+#login{max-width:560px;margin:6vh auto;padding:28px;background:var(--card);border:1px solid var(--line);border-radius:26px 6px 26px 6px;box-shadow:0 30px 60px -40px rgba(23,56,47,.5)}
+#login .seal{display:block;width:104px;height:104px;margin:0 0 16px}
+#login h1{font-size:32px;line-height:1.1;margin-bottom:8px}
 #login ol{padding-left:20px;margin:12px 0}
 #login li{margin:6px 0}
 #login code{background:#F2E9DA;padding:1px 6px;border-radius:6px}
@@ -38,21 +48,22 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink)}
 .err{margin-top:10px;color:var(--red);font-weight:700}
 
 /* шапка панели */
-#bar{position:sticky;top:0;z-index:20;background:rgba(247,241,230,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+#bar{position:sticky;top:0;z-index:20;background:rgba(250,243,230,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 #bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-top:10px;padding-bottom:10px}
-#bar .t{font-weight:800;font-size:17px;margin-right:auto}
+#bar .t{display:flex;align-items:center;gap:10px;font:400 24px/1 var(--display);color:var(--shade);margin-right:auto}
+#bar .t img{width:44px;height:44px}
 #status{font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:#EDE3D0;color:var(--muted)}
 #status.dirty{background:#FBE3B6;color:#7A4A00}
 #status.ok{background:#D9F0E0;color:#17603A}
 #status.bad{background:#F7D4D0;color:#8E1E17}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 0;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
-.tab{flex:0 0 auto;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid #D8C8AC;background:var(--card);cursor:pointer;font-weight:700;white-space:nowrap}
-.tab[aria-current=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.tab{flex:0 0 auto;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid #D8C8AC;background:var(--card);cursor:pointer;font-weight:600;white-space:nowrap}
+.tab[aria-current=true]{background:var(--shade);border-color:var(--shade);color:var(--cream)}
 .tab .n{font-weight:500;opacity:.7;margin-left:6px}
 
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
-.panel h2{font-size:18px;margin-bottom:10px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px 6px 22px 6px;padding:16px;margin-bottom:14px}
+.panel h2{font-size:24px;line-height:1.15;margin-bottom:10px}
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .g2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .setrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 90px 130px auto;gap:6px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)}
@@ -81,7 +92,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink)}
 .textrow:first-of-type{border-top:none}
 .textrow .lbl{font-weight:700;margin-bottom:2px}
 .langtag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted)}
-#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;max-width:min(92vw,560px);padding:12px 18px;border-radius:14px;background:var(--ink);color:var(--paper);font-weight:700;box-shadow:0 14px 30px -12px rgba(0,0,0,.5);display:none}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;max-width:min(92vw,560px);padding:12px 18px;border-radius:var(--leafr);background:var(--shade);color:var(--cream);font-weight:600;box-shadow:0 14px 30px -12px rgba(0,0,0,.5);display:none}
 #toast.on{display:block}
 @media (max-width:760px){.g3,.g2{grid-template-columns:1fr}.panel{padding:12px}.ihead{flex-wrap:wrap;gap:8px}.ihead img,.ihead .noimg{margin-right:4px}.ihead .nm{flex:1 1 calc(100% - 100px)}.ihead .btn.small{padding:0 10px}.ihead [data-act=edit]{margin-left:auto}#bar .t{display:none}#status{margin-right:auto}}
 </style>
@@ -279,6 +290,7 @@ function formBusy(text) { const e = $('#ferr'); e.hidden = true; const b = $('#f
 function formError(msg) { const e = $('#ferr'); e.textContent = msg; e.hidden = false; const b = $('#fgo'); b.disabled = false; b.textContent = b.dataset.label; }
 function renderLogin(error) {
   $('#app').innerHTML = `<form id="login">
+    <img class="seal" src="assets/logo-s.png" alt="" width="104" height="104">
     <h1>Панель управления Салкын Төр</h1>
     <p class="hint">Меню, цены, кабинки, фото и все тексты сайта.</p>
     <label class="field"><span>Телефон</span><input type="tel" id="ph" autocomplete="username" inputmode="tel" placeholder="0557 55 00 75" required></label>
@@ -300,6 +312,7 @@ function renderSetup(note) {
   const link = 'https://github.com/settings/personal-access-tokens/new?name=salkyn-tor-admin&description=' + encodeURIComponent('Панель управления сайтом Салкын Төр')
     + `&target_name=${encodeURIComponent(REPO.owner)}&expires_in=none&contents=write`;
   $('#app').innerHTML = `<form id="login">
+    <img class="seal" src="assets/logo-s.png" alt="" width="104" height="104">
     <h1>Первая настройка входа</h1>
     <p class="hint">${esc(note || 'Делается один раз (или если забыли пароль).')} Потом в панель входят просто по телефону и паролю — с любого устройства.</p>
     <label class="field"><span>Телефон для входа</span><input type="tel" id="ph" autocomplete="username" inputmode="tel" placeholder="0557 55 00 75" required></label>
@@ -555,7 +568,7 @@ function refreshBar() {
 function render() {
   const y = window.scrollY;
   $('#app').innerHTML = `<div id="bar"><div class="wrap">
-      <div class="t">Салкын Төр · панель</div>
+      <div class="t"><img src="assets/logo-s.png" alt="" width="44" height="44">Салкын Төр</div>
       <span id="status"></span>
       <a class="btn small" href="./" target="_blank" rel="noopener">Открыть сайт</a>
       <button class="btn small" id="discard" data-act="discard">Отменить правки</button>
