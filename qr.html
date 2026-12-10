@@ -5,33 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Салкын Төр — QR-коды для печати</title>
-<link rel="icon" href="assets/logo.jpg">
+<link rel="icon" href="assets/logo.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Forum&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alice&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--night:#0B1220;--gold:#A88337;--ink:#1B2233;--mute:#5E6678;--display:'Forum',Georgia,serif;--text:'Golos Text',system-ui,sans-serif}
+:root{--night:#17382F;--gold:#C9772A;--ink:#11261F;--mute:#5C6F63;--display:'Alice',Georgia,serif;--text:'Golos Text',system-ui,sans-serif}
 *{box-sizing:border-box}
-body{margin:0;background:#E9ECF2;color:var(--ink);font:16px/1.5 var(--text)}
+body{margin:0;background:#F4E4CC;color:var(--ink);font:16px/1.5 var(--text)}
 .panel{max-width:820px;margin:0 auto;padding:28px 20px 8px}
 .panel h1{font:400 34px/1.1 var(--display);margin:0 0 8px}
 .panel p{margin:0 0 14px;color:var(--mute);max-width:44em}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:10px}
 label{display:grid;gap:4px;flex:1 1 320px;font-size:14px;color:var(--mute)}
-input[type=url]{min-height:46px;padding:8px 12px;border:1px solid #B9C0CE;border-radius:10px;font:inherit;color:var(--ink);background:#fff}
-button{min-height:46px;padding:0 22px;border-radius:999px;border:0;background:var(--night);color:#F3E7C8;font:600 16px var(--text);cursor:pointer}
+input[type=url]{min-height:46px;padding:8px 12px;border:1px solid #BFB49C;border-radius:10px;font:inherit;color:var(--ink);background:#fff}
+button{min-height:46px;padding:0 22px;border-radius:22px 6px 22px 6px;border:0;background:var(--night);color:#FFF6E4;font:600 16px var(--text);cursor:pointer}
 .warn{color:#9A3B1E;font-size:14px}
 .sheet{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:820px;margin:0 auto;padding:14px 20px 60px}
-.card{background:#fff;border:1px solid #C9CFDB;border-radius:6px;padding:26px 22px 22px;display:grid;justify-items:center;gap:10px;text-align:center;break-inside:avoid}
-.card h2{font:400 34px/1 var(--display);margin:0;letter-spacing:.02em}
+.card{background:#fff;border:1px solid #D8CDB6;border-radius:6px;padding:26px 22px 22px;display:grid;justify-items:center;gap:10px;text-align:center;break-inside:avoid}
+.card .logo{width:86px;height:86px}
+.card h2{font:400 38px/1 var(--display);margin:0;color:var(--night);letter-spacing:-.01em}
 .card .rule{width:120px;height:1px;background:var(--gold);position:relative}
 .card .rule::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;background:#fff;border:1px solid var(--gold);transform:translate(-50%,-50%) rotate(45deg)}
-.card .what{font:400 24px/1.1 var(--display);color:var(--gold)}
+.card .what{font:400 24px/1.1 var(--display);color:#A85A14}
 .card .qr{width:min(100%,230px);aspect-ratio:1}
 .card .qr svg{width:100%;height:100%;display:block}
 .card .how{font-size:14px;color:var(--mute);line-height:1.35}
 .card .cab{font:400 30px/1 var(--display)}
-.card .url{font-size:11px;color:#8A91A1;word-break:break-all}
+.card .url{font-size:11px;color:#8C9388;word-break:break-all}
 @media (max-width:620px){.sheet{grid-template-columns:1fr}}
 @page{size:A4;margin:12mm}
 @media print{
@@ -66,7 +68,7 @@ function svg(text) {
   return q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
 }
 function card(url, cab) {
-  return `<div class="card"><h2>${esc(D.settings.brand)}</h2><div class="rule"></div><div class="what">Меню</div>
+  return `<div class="card"><img class="logo" src="assets/logo.png" alt=""><h2>${esc(D.settings.brand)}</h2><div class="rule"></div><div class="what">Меню</div>
     <div class="qr">${svg(url)}</div>
     <div class="how">Камераны QR-кодго багыттаңыз<br>Наведите камеру телефона на код</div>
     ${cab != null ? `<div class="cab">№ ${cab}</div>` : ''}<div class="url">${esc(url)}</div></div>`;
