@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alice&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* «Салкын төр» — прохладная поляна: тёплый свет, тень листвы, ветка абрикоса и арык.
+/* Тёплый свет, тень листвы, ветка абрикоса и арык.
    Цвета: тень, лист, вода арыка и один тёплый — абрикос. Углы «листом»: скруглены два противоположных. */
 :root{
   --paper:#FAF3E6; --mist:#F4E4CC; --card:#FFFAF0; --shade:#17382F; --leaf:#2F6B55; --water:#6FAFAE;
@@ -68,7 +68,6 @@ h1,h2,h3,p{margin:0}
 .name span{display:block}
 .name span+span{margin-left:.62em}
 .tagline{margin-top:clamp(18px,3vw,28px);max-width:25em;font-size:clamp(17px,2.1vw,21px);color:var(--ink);text-wrap:pretty}
-.meaning{margin-top:8px;font:400 clamp(18px,2.3vw,22px)/1.3 var(--display);color:var(--leaf)}
 .doors{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .doors .btn{min-height:56px;font-size:18px}
 .aryk{position:absolute;z-index:2;left:0;right:0;bottom:0;height:64px;color:var(--water);pointer-events:none}
@@ -278,8 +277,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--shade);b
   <div class="hero-in">
     <h1 class="name" id="name"><span>Салкын</span><span>Төр</span></h1>
     <p class="tagline rise d1" data-t="tagline">Улуттук тамактар, шашлык жана үй-бүлө, коноктор үчүн өзүнчө кабиналар.</p>
-    <p class="meaning rise d2" data-t="meaning" hidden></p>
-    <div class="doors rise d3">
+    <div class="doors rise d2">
       <a class="btn solid" href="#menu" data-t="door_menu">Меню</a>
       <a class="btn" href="#cabins" data-t="door_cabins">Кабиналар</a>
       <a class="btn" href="#sets" id="door-sets" data-t="door_sets" hidden>Даяр дасторкон</a>
@@ -527,7 +525,7 @@ function send(msg, fallbackEl) {
 function applyLang() {
   document.documentElement.lang = lang; document.title = t('title');
   $('meta[name=description]').setAttribute('content', t('meta'));
-  $$('[data-t]').forEach(e => { const v = t(e.dataset.t), m = e.classList.contains('meaning'); if (v || m) e.textContent = v; if (m) e.hidden = !v; });
+  $$('[data-t]').forEach(e => { const v = t(e.dataset.t); if (v) e.textContent = v; });
   $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
   $$('[data-brand]').forEach(e => { e.textContent = CFG.brand; });
   $('#name').innerHTML = String(CFG.brand || '').trim().split(/\s+/).map(w => `<span>${esc(w)}</span>`).join('');
