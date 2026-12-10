@@ -131,6 +131,34 @@ h1,h2,h3,p{margin:0}
 .cab-warn{color:var(--glade);font-size:14px}
 .cab .btn{margin-top:8px;justify-self:start}
 
+/* заказ на стол: готовые наборы на компанию */
+.sets{display:grid;gap:18px}
+@media (min-width:900px){.sets{grid-template-columns:1fr 1fr;gap:22px;align-items:start}}
+.set{position:relative;display:grid;gap:14px;padding:30px clamp(20px,4vw,32px) 26px;border:1px solid var(--line);border-radius:4px;background:linear-gradient(165deg,rgba(26,37,64,.8),rgba(18,27,48,.5));transition:border-color .35s,box-shadow .35s}
+.set::before{content:"";position:absolute;inset:6px;border:1px solid rgba(201,166,94,.13);border-radius:2px;pointer-events:none;transition:border-color .35s}
+.set.on{border-color:var(--gold);box-shadow:0 24px 60px -34px rgba(201,166,94,.75)}
+.set.on::before{border-color:rgba(201,166,94,.4)}
+.set-top{display:grid;justify-items:center;gap:6px;text-align:center}
+.set-top::after{content:"";width:72px;height:1px;margin-top:12px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.set-for{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--glade)}
+.set-price{font:400 clamp(50px,12vw,68px)/1 var(--display);color:var(--gold-hi);font-variant-numeric:tabular-nums}
+.set-price small{font:400 17px var(--text);color:var(--mute);margin-left:8px}
+.set-per{color:var(--mute);font-size:15px}
+.set-list{list-style:none;margin:0;padding:0}
+.set-list li{display:flex;align-items:baseline;gap:10px;padding:9px 0;border-bottom:1px solid rgba(152,162,182,.12)}
+.set-list .nm{font-size:19px;min-width:0}
+.set-list .dots{align-self:flex-end;margin-bottom:7px}
+.set-list .q{white-space:nowrap;color:var(--gold-hi);font-variant-numeric:tabular-nums}
+.set-list .q small{font-size:14px;color:var(--mute);margin-left:4px}
+.set-rest{display:grid;grid-template-rows:0fr;margin-top:-14px;transition:grid-template-rows .55s cubic-bezier(.2,.7,.2,1)}
+.set-rest>ul{overflow:hidden;min-height:0}
+.set.open .set-rest{grid-template-rows:1fr}
+.set-more{justify-self:center;min-height:44px;padding:0 14px;border:0;background:transparent;color:var(--gold-hi);font-size:15px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:5px}
+.set-more:hover{text-decoration-color:var(--gold)}
+.set-note{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;max-width:600px;margin:0 auto 20px;padding:10px 18px;border:1px solid rgba(140,194,180,.4);border-radius:14px;color:var(--glade);font-size:15px;text-align:center}
+.set-note[hidden]{display:none}
+.set-note button{min-height:36px;padding:0 6px;border:0;background:transparent;color:var(--mute);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+
 /* контакты */
 footer{margin-top:clamp(64px,10vw,110px);border-top:1px solid var(--line);padding-block:44px 56px}
 .contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:26px 34px}
@@ -228,6 +256,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
     <div class="doors rise d3">
       <a class="btn solid" href="#menu" data-t="door_menu">Меню</a>
       <a class="btn" href="#cabins" data-t="door_cabins">Кабиналар</a>
+      <a class="btn" href="#sets" id="door-sets" data-t="door_sets" hidden>Даяр дасторкон</a>
     </div>
   </div>
 </header>
@@ -243,12 +272,22 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
     <div class="wrap" id="menu-body"></div>
   </section>
 
+  <section class="sec" id="sets" hidden>
+    <div class="wrap sec-head">
+      <h2 data-t="door_sets">Даяр дасторкон</h2>
+      <svg class="orn" viewBox="0 0 220 30" aria-hidden="true"></svg>
+      <p data-t="sets_p"></p>
+    </div>
+    <div class="wrap sets" id="sets-body"></div>
+  </section>
+
   <section class="sec" id="cabins">
     <div class="wrap sec-head">
       <h2 data-t="door_cabins">Кабиналар</h2>
       <svg class="orn" viewBox="0 0 220 30" aria-hidden="true"></svg>
       <p data-t="cabins_p"></p>
     </div>
+    <div class="wrap"><div class="set-note" id="set-note" role="status" hidden></div></div>
     <div class="wrap cab-ctl" id="cab-ctl"></div>
     <div class="cabs" id="cabs"></div>
   </section>
@@ -303,6 +342,10 @@ let order = store.get('st-order', {}); for (const k of Object.keys(order)) if (!
 const urlK = new URLSearchParams(location.search).get('k');   // QR-код на столе: ?k=номер кабинки (бывает и 0)
 let myCabin = urlK !== null && urlK !== '' && cabin(+urlK) ? +urlK : null;
 let party = 4, kind = 'all';
+// наборы «заказ на стол»: цена за человека, состав на всю компанию
+const SETS = (D.sets || []).filter(s => !s.hidden && s.price > 0 && s.people > 0 && s.items && s.items.length);
+const setById = id => SETS.find(s => s.id === id);
+let mySet = null; const openSets = new Set();   // выбранный набор уходит в заявку на бронь; раскрытые списки
 
 // ---------- меню ----------
 function ctl(key) {
@@ -362,6 +405,30 @@ function orderMessage() {
   return [t('msg_order'), myCabin != null ? `${t('m_cabin')}: № ${myCabin}` : '', '', ...rows, '', `${t('total')}: ${money(totals().sum)} ${t('som')}`, note ? `${t('m_note')}: ${note}` : ''].filter((l, i, a) => l !== '' || (a[i - 1] !== '' && i)).join('\n').trim();
 }
 
+// ---------- заказ на стол ----------
+const SET_HEAD = 8;   // сколько строк состава видно сразу, остальное — по кнопке
+const setAmount = i => { const q = String(i.q || '').trim(), u = i.u ? t('su_' + i.u) : ''; return q ? `${esc(lang === 'en' ? q.replace(',', '.') : q)}${u ? ` <small>${esc(u)}</small>` : ''}` : ''; };
+const setLine = s => `${money(s.price)} ${t('som')} ${t('set_per')}, ${t('set_for', { n: s.people })} (${t('set_total', { sum: money(s.price * s.people) })})`;
+const moreLabel = (s, open) => open ? t('set_less') : `${t('set_more')} · ${s.items.length}`;
+function renderSets() {
+  $('#sets').hidden = $('#door-sets').hidden = !SETS.length; if (!SETS.length) return;
+  const li = i => { const q = setAmount(i); return `<li><span class="nm">${esc(pick(i.name))}</span>${q ? `<span class="dots"></span><span class="q">${q}</span>` : ''}</li>`; };
+  $('#sets-body').innerHTML = SETS.map(s => {
+    const on = mySet === s.id, open = openSets.has(s.id), rest = s.items.slice(SET_HEAD);
+    return `<article class="set ${on ? 'on' : ''} ${open ? 'open' : ''}" data-set="${esc(s.id)}">
+      <div class="set-top"><span class="set-for">${esc(t('set_for', { n: s.people }))}</span>
+        <div class="set-price">${money(s.price)}<small>${esc(t('som'))}</small></div>
+        <span class="set-per">${esc(t('set_per'))} · ${esc(t('set_total', { sum: money(s.price * s.people) }))}</span></div>
+      <ul class="set-list">${s.items.slice(0, SET_HEAD).map(li).join('')}</ul>
+      ${rest.length ? `<div class="set-rest"><ul class="set-list">${rest.map(li).join('')}</ul></div><button class="set-more" data-more aria-expanded="${open}">${esc(moreLabel(s, open))}</button>` : ''}
+      <button class="btn ${on ? '' : 'solid'}" data-pick="${esc(s.id)}">${esc(t(on ? 'set_picked' : 'set_pick'))}${on ? ' ✓' : ''}</button>
+    </article>`; }).join('');
+}
+function renderSetNote() {
+  const el = $('#set-note'), s = setById(mySet); el.hidden = !s;
+  el.innerHTML = s ? `<span>${esc(t('set_next', { p: money(s.price) }))}</span><button data-drop>${esc(t('set_drop'))}</button>` : '';
+}
+
 // ---------- кабинки ----------
 function renderCabCtl() {
   $('#cab-ctl').innerHTML = `<div class="party"><span>${esc(t('we_are'))}</span><button class="step" data-party="-1" aria-label="${esc(t('dec'))}">−</button><b id="party-n">${party}</b><button class="step" data-party="1" aria-label="${esc(t('inc'))}">+</button><span id="party-w">${esc(t('ppl_' + form(party)))}</span></div>
@@ -388,13 +455,14 @@ function slots() {
 }
 function openBooking(n) {
   const c = cabin(n), now = new Date(), guest = store.get('st-guest', {});
-  bk = { n, date: iso(now), time: '', guests: Math.min(Math.max(party, 1), c.seats) };
+  bk = { n, date: iso(now), time: '', guests: Math.min(Math.max(party, 1), c.seats), set: mySet };
   const days = Array.from({ length: CFG.bookDays || 14 }, (_, i) => { const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i); return d; });
   $('#bk-in').innerHTML = `<div class="sheet-top"><h2>${esc(t('bk_h'))}</h2><button class="x" data-close aria-label="${esc(t('close'))}">✕</button></div>
     <div class="bk-cab"><img src="${esc(c.thumb || c.img)}" alt=""><div><b>№ ${c.n}</b><span>${esc(t('kind_' + c.kind))}, ${esc(t('seats', { n: c.seats }))}</span></div></div>
     <div class="fld"><span>${esc(t('bk_date'))}</span><div class="chips">${days.map((d, i) => `<button class="chip" data-date="${iso(d)}" aria-pressed="${i === 0}"><small>${esc(i === 0 ? t('today') : i === 1 ? t('tomorrow') : t('wd')[d.getDay()])}</small>${d.getDate()} ${esc(t('mon')[d.getMonth()].slice(0, 3))}</button>`).join('')}</div></div>
     <div class="fld"><span>${esc(t('bk_time'))}</span><div class="chips" id="bk-times">${slots().map(s => `<button class="chip t" data-time="${s}" aria-pressed="false">${s}</button>`).join('')}</div></div>
     <div class="fld"><span>${esc(t('bk_guests'))}</span><div class="party"><button class="step" data-guests="-1" aria-label="${esc(t('dec'))}">−</button><b id="bk-guests">${bk.guests}</b><button class="step" data-guests="1" aria-label="${esc(t('inc'))}">+</button><span class="hint" id="bk-cap"></span></div></div>
+    ${SETS.length ? `<div class="fld"><span>${esc(t('bk_set'))}</span><div class="chips"><button class="chip" data-bkset="" aria-pressed="${!bk.set}">${esc(t('bk_set_none'))}</button>${SETS.map(s => `<button class="chip" data-bkset="${esc(s.id)}" aria-pressed="${bk.set === s.id}">${money(s.price)} ${esc(t('som'))}<small>${esc(t('set_per'))}</small></button>`).join('')}</div></div>` : ''}
     <div class="two">
       <label class="fld"><span>${esc(t('bk_name'))}</span><input type="text" id="bk-name" autocomplete="name" value="${esc(guest.name || '')}"></label>
       <label class="fld"><span>${esc(t('bk_phone'))}</span><input type="tel" id="bk-phone" autocomplete="tel" inputmode="tel" value="${esc(guest.phone || '')}"></label>
@@ -413,9 +481,9 @@ function markTimes() {   // сегодня нельзя выбрать врем�
 }
 function bookingMessage() {
   const c = cabin(bk.n), [y, m, d] = bk.date.split('-').map(Number), wd = t('wd')[new Date(y, m - 1, d).getDay()];
-  const name = $('#bk-name').value.trim(), phone = $('#bk-phone').value.trim(), note = $('#bk-comment').value.trim();
+  const name = $('#bk-name').value.trim(), phone = $('#bk-phone').value.trim(), note = $('#bk-comment').value.trim(), set = setById(bk.set);
   return [t('msg_book'), '', `${t('m_cabin')}: № ${c.n} (${t('kind_' + c.kind)}, ${t('seats', { n: c.seats })})`, `${t('m_date')}: ${pad(d)}.${pad(m)}.${y} (${wd})`, `${t('m_time')}: ${bk.time}`,
-    `${t('m_guests')}: ${bk.guests}`, `${t('m_name')}: ${name}`, phone ? `${t('m_phone')}: ${phone}` : '', note ? `${t('m_comment')}: ${note}` : ''].filter((l, i) => l !== '' || i === 1).join('\n');
+    `${t('m_guests')}: ${bk.guests}`, set ? `${t('m_set')}: ${setLine(set)}` : '', `${t('m_name')}: ${name}`, phone ? `${t('m_phone')}: ${phone}` : '', note ? `${t('m_comment')}: ${note}` : ''].filter((l, i) => l !== '' || i === 1).join('\n');
 }
 function send(msg, fallbackEl) {
   const num = String(CFG.whatsapp || '').replace(/\D/g, '');
@@ -438,7 +506,7 @@ function applyLang() {
   if (pick(CFG.address)) rows.push([t('addr_l'), esc(pick(CFG.address))]);
   if (pick(CFG.hours)) rows.push([t('hours_l'), esc(pick(CFG.hours))]);
   $('#contacts').innerHTML = rows.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${b}</dd></div>`).join('');
-  renderMenu(); renderCabCtl(); renderCabs(); renderBar(false);
+  renderMenu(); renderSets(); renderSetNote(); renderCabCtl(); renderCabs(); renderBar(false);
   if ($('#order').open) renderOrder();
   if ($('#bk').open) { const n = bk.n; $('#bk').close(); openBooking(n); }
 }
@@ -462,6 +530,16 @@ document.addEventListener('click', e => {
   if (el.dataset.party) { party = Math.min(30, Math.max(1, party + +el.dataset.party)); $('#party-n').textContent = party; $('#party-w').textContent = t('ppl_' + form(party)); renderCabs(); return; }
   if (el.dataset.kind) { kind = el.dataset.kind; renderCabCtl(); renderCabs(); return; }
   if (el.dataset.book) { openBooking(+el.dataset.book); return; }
+  if (el.dataset.pick) {   // набор выбран: дальше гость выбирает кабинку, куда помещается вся компания
+    const s = setById(el.dataset.pick); mySet = s.id; party = Math.min(30, Math.max(party, s.people));
+    renderSets(); renderSetNote(); renderCabCtl(); renderCabs(); $('#cabins').scrollIntoView(); return;
+  }
+  if (el.hasAttribute('data-more')) {
+    const card = el.closest('.set'), s = setById(card.dataset.set), open = !openSets.has(s.id); if (open) openSets.add(s.id); else openSets.delete(s.id);
+    card.classList.toggle('open', open); el.setAttribute('aria-expanded', open); el.textContent = moreLabel(s, open); return;
+  }
+  if (el.hasAttribute('data-drop')) { mySet = null; renderSets(); renderSetNote(); return; }
+  if (el.dataset.bkset !== undefined) { bk.set = mySet = el.dataset.bkset || null; $$('[data-bkset]').forEach(b => b.setAttribute('aria-pressed', b === el)); renderSets(); renderSetNote(); return; }
   if (el.dataset.photo) { $('#lb img').src = el.dataset.photo; $('#lb').showModal(); return; }
   if (el.id === 'bar-open') { renderOrder(); $('#order').showModal(); return; }
   if (el.hasAttribute('data-close')) { el.closest('dialog').close(); return; }

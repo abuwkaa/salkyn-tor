@@ -123,6 +123,23 @@ window.SITE_DATA = {
     "ноябрь",
     "декабрь"
    ],
+   "door_sets": "Даяр дасторкон",
+   "sets_p": "Чоң топ үчүн даяр топтомдор. Топтомду, анан кабинаны тандап, өтүнмө жөнөтүңүз — кафе WhatsApp аркылуу ырастайт.",
+   "set_per": "бир кишиге",
+   "set_for": "{n} кишиге",
+   "set_total": "баары {sum} сом",
+   "set_more": "Толук тизме",
+   "set_less": "Жыйноо",
+   "set_pick": "Ушул дасторконду тандоо",
+   "set_picked": "Тандалды",
+   "set_next": "{p} сомдук дасторкон тандалды. Эми кабина тандаңыз.",
+   "set_drop": "Алып салуу",
+   "bk_set": "Даяр дасторкон",
+   "bk_set_none": "Керек эмес",
+   "m_set": "Дасторкон",
+   "su_pc": "даана",
+   "su_kg": "кг",
+   "su_por": "порция",
    "admin_link": "Администратор үчүн кирүү"
   },
   "ru": {
@@ -226,6 +243,23 @@ window.SITE_DATA = {
     "ноября",
     "декабря"
    ],
+   "door_sets": "Заказ на стол",
+   "sets_p": "Готовые наборы на компанию. Выберите набор, затем кабинку и отправьте заявку — кафе подтвердит заказ в WhatsApp.",
+   "set_per": "с человека",
+   "set_for": "на {n} человек",
+   "set_total": "всего {sum} сом",
+   "set_more": "Весь состав",
+   "set_less": "Свернуть",
+   "set_pick": "Выбрать этот стол",
+   "set_picked": "Выбран",
+   "set_next": "Выбран стол на {p} сом с человека. Теперь выберите кабинку.",
+   "set_drop": "Убрать",
+   "bk_set": "Заказ на стол",
+   "bk_set_none": "Без набора",
+   "m_set": "Заказ на стол",
+   "su_pc": "шт",
+   "su_kg": "кг",
+   "su_por": "порц.",
    "admin_link": "Вход для администратора"
   },
   "en": {
@@ -329,6 +363,23 @@ window.SITE_DATA = {
     "November",
     "December"
    ],
+   "door_sets": "Table sets",
+   "sets_p": "Ready-made sets for a group. Choose a set, then a room, and send the request — the café confirms it on WhatsApp.",
+   "set_per": "per person",
+   "set_for": "for {n} people",
+   "set_total": "{sum} som in total",
+   "set_more": "Full list",
+   "set_less": "Show less",
+   "set_pick": "Choose this set",
+   "set_picked": "Selected",
+   "set_next": "The {p} som set is selected. Now choose a room.",
+   "set_drop": "Remove",
+   "bk_set": "Table set",
+   "bk_set_none": "No set",
+   "m_set": "Table set",
+   "su_pc": "pcs",
+   "su_kg": "kg",
+   "su_por": "portions",
    "admin_link": "Admin login"
   }
  },
@@ -1274,6 +1325,301 @@ window.SITE_DATA = {
        "p": 70
       }
      ]
+    }
+   ]
+  }
+ ],
+ "sets": [
+  {
+   "id": "set-2500",
+   "price": 2500,
+   "people": 10,
+   "items": [
+    {
+     "name": {
+      "ky": "Нан",
+      "ru": "Нан",
+      "en": "Flatbread (nan)"
+     },
+     "q": "6",
+     "u": "pc"
+    },
+    {
+     "name": {
+      "ky": "Боорсок",
+      "ru": "Боорсок",
+      "en": "Boorsok"
+     },
+     "q": "1,2",
+     "u": "kg"
+    },
+    {
+     "name": {
+      "ky": "Каттама",
+      "ru": "Каттама",
+      "en": "Kattama"
+     },
+     "q": "2",
+     "u": "pc"
+    },
+    {
+     "name": {
+      "ky": "Кургатылган жемиштер",
+      "ru": "Сухофрукты",
+      "en": "Dried fruit"
+     },
+     "q": "2",
+     "u": "pc"
+    },
+    {
+     "name": {
+      "ky": "Момпосуй, печенье",
+      "ru": "Конфеты, печенье",
+      "en": "Sweets and biscuits"
+     },
+     "q": "1",
+     "u": "pc"
+    },
+    {
+     "name": {
+      "ky": "Жемиштер",
+      "ru": "Фрукты",
+      "en": "Fruit"
+     },
+     "q": "1",
+     "u": "pc"
+    },
+    {
+     "name": {
+      "ky": "Эт ассортиси",
+      "ru": "Мясное ассорти",
+      "en": "Meat platter"
+     },
+     "q": "1",
+     "u": "pc"
+    },
+    {
+     "name": {
+      "ky": "Суши",
+      "ru": "Суши",
+      "en": "Sushi"
+     },
+     "q": "2",
+     "u": "pc"
+    },
+    {
+     "name": {
+      "ky": "«Салкын Төр» фирмалык салаты",
+      "ru": "Фирменный салат «Салкын Төр»",
+      "en": "Salkyn Tör signature salad"
+     },
+     "q": "2",
+     "u": "por"
+    },
+    {
+     "name": {
+      "ky": "Ачуу эт салаты",
+      "ru": "Мясной острый",
+      "en": "Spicy meat salad"
+     },
+     "q": "2",
+     "u": "por"
+    },
+    {
+     "name": {
+      "ky": "Жаңы жашылча салаты",
+      "ru": "Свежий салат",
+      "en": "Fresh vegetable salad"
+     },
+     "q": "2",
+     "u": "por"
+    },
+    {
+     "name": {
+      "ky": "Суусундуктар: «Добрый» ширеси, кола, фанта, шоро, «Легенда»",
+      "ru": "Напитки: сок «Добрый», кола, фанта, шоро, «Легенда»",
+      "en": "Drinks: Dobry juice, cola, Fanta, Shoro, Legenda"
+     },
+     "q": "",
+     "u": ""
+    },
+    {
+     "name": {
+      "ky": "Шорпо",
+      "ru": "Шорпо",
+      "en": "Shorpo"
+     },
+     "q": "10",
+     "u": "por"
+    },
+    {
+     "name": {
+      "ky": "Самса",
+      "ru": "Самса",
+      "en": "Samsa"
+     },
+     "q": "10",
+     "u": "pc"
+    },
+    {
+     "name": {
+      "ky": "Аш",
+      "ru": "Аш",
+      "en": "Plov (ash)"
+     },
+     "q": "1",
+     "u": "kg"
+    },
+    {
+     "name": {
+      "ky": "Чай",
+      "ru": "Чай",
+      "en": "Tea"
+     },
+     "q": "10",
+     "u": "pc"
+    },
+    {
+     "name": {
+      "ky": "Закуска",
+      "ru": "Закуска",
+      "en": "Appetizer"
+     },
+     "q": "10",
+     "u": "por"
+    }
+   ]
+  },
+  {
+   "id": "set-2100",
+   "price": 2100,
+   "people": 10,
+   "items": [
+    {
+     "name": {
+      "ky": "Нан",
+      "ru": "Нан",
+      "en": "Flatbread (nan)"
+     },
+     "q": "6",
+     "u": "pc"
+    },
+    {
+     "name": {
+      "ky": "Боорсок",
+      "ru": "Боорсок",
+      "en": "Boorsok"
+     },
+     "q": "1,2",
+     "u": "kg"
+    },
+    {
+     "name": {
+      "ky": "Момпосуй, печенье",
+      "ru": "Конфеты, печенье",
+      "en": "Sweets and biscuits"
+     },
+     "q": "1",
+     "u": "pc"
+    },
+    {
+     "name": {
+      "ky": "Кургатылган жемиштер",
+      "ru": "Сухофрукты",
+      "en": "Dried fruit"
+     },
+     "q": "2",
+     "u": "pc"
+    },
+    {
+     "name": {
+      "ky": "Жемиштер",
+      "ru": "Фрукты",
+      "en": "Fruit"
+     },
+     "q": "1",
+     "u": "pc"
+    },
+    {
+     "name": {
+      "ky": "Жемиш туурамы",
+      "ru": "Фруктовая нарезка",
+      "en": "Sliced fruit platter"
+     },
+     "q": "1",
+     "u": "pc"
+    },
+    {
+     "name": {
+      "ky": "«Салкын Төр» фирмалык салаты",
+      "ru": "Фирменный салат «Салкын Төр»",
+      "en": "Salkyn Tör signature salad"
+     },
+     "q": "2",
+     "u": "por"
+    },
+    {
+     "name": {
+      "ky": "Ачуу эт салаты",
+      "ru": "Мясной острый",
+      "en": "Spicy meat salad"
+     },
+     "q": "2",
+     "u": "por"
+    },
+    {
+     "name": {
+      "ky": "Жаңы жашылча салаты",
+      "ru": "Свежий салат",
+      "en": "Fresh vegetable salad"
+     },
+     "q": "2",
+     "u": "por"
+    },
+    {
+     "name": {
+      "ky": "Колбаса, сыр",
+      "ru": "Колбаса, сыр",
+      "en": "Sausage and cheese"
+     },
+     "q": "4",
+     "u": "pc"
+    },
+    {
+     "name": {
+      "ky": "Биринчи тамак",
+      "ru": "Первое блюдо",
+      "en": "First course"
+     },
+     "q": "10",
+     "u": "por"
+    },
+    {
+     "name": {
+      "ky": "Экинчи тамак: аш",
+      "ru": "Второе блюдо: плов",
+      "en": "Main course: plov"
+     },
+     "q": "10",
+     "u": "por"
+    },
+    {
+     "name": {
+      "ky": "Чай",
+      "ru": "Чай",
+      "en": "Tea"
+     },
+     "q": "10",
+     "u": "pc"
+    },
+    {
+     "name": {
+      "ky": "Суусундуктар: кола, фанта, шире, минералдык суу",
+      "ru": "Напитки: кола, фанта, сок, минеральная вода",
+      "en": "Drinks: cola, Fanta, juice, mineral water"
+     },
+     "q": "",
+     "u": ""
     }
    ]
   }

@@ -55,6 +55,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink)}
 .panel h2{font-size:18px;margin-bottom:10px}
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .g2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.setrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 90px 130px auto;gap:6px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)}
+.setrow .acts{display:flex;gap:4px}
+@media (max-width:760px){.setrow{grid-template-columns:1fr 1fr;padding:10px 0}.setrow .acts{grid-column:1/-1;justify-content:flex-end}}
 .rowbtns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .sp{flex:1}
 
@@ -130,6 +133,13 @@ const TEXT_GROUPS = [
     ['we_are', 'Слово перед числом гостей'], ['ppl_one', 'После числа: 1 человек'], ['ppl_few', 'После числа: 2–4 человека', 'Нужно только для русского языка.'], ['ppl_many', 'После числа: 5 и больше'],
     ['all', 'Фильтр «Все»'], ['kind_tapchan', 'Вид: тапчан'], ['kind_table', 'Вид: стол и стулья'],
     ['seats', 'Вместимость', '{n} — число гостей.'], ['nofit', 'Пометка у тесной кабинки'], ['book', 'Кнопка брони'], ['photo', 'Подпись кнопки увеличения фото']]],
+  ['Заказ на стол', [
+    ['door_sets', 'Кнопка и заголовок раздела'], ['sets_p', 'Подсказка под заголовком'],
+    ['set_per', 'Пометка у цены: с человека'], ['set_for', 'На сколько человек', '{n} — число человек.'], ['set_total', 'Сумма за весь стол', '{sum} — сумма.'],
+    ['set_more', 'Кнопка «Весь состав»'], ['set_less', 'Кнопка «Свернуть»'], ['set_pick', 'Кнопка выбора набора'], ['set_picked', 'Набор выбран'],
+    ['set_next', 'Подсказка над кабинками после выбора набора', '{p} — цена с человека.'], ['set_drop', 'Кнопка «Убрать»'],
+    ['bk_set', 'Поле в окне брони'], ['bk_set_none', 'Вариант «Без набора»'], ['m_set', 'В сообщении: заказ на стол'],
+    ['su_pc', 'Единица в наборе: штуки'], ['su_kg', 'Единица в наборе: килограммы'], ['su_por', 'Единица в наборе: порции']]],
   ['Бронь', [
     ['bk_h', 'Заголовок окна'], ['bk_date', 'Дата'], ['today', 'Сегодня'], ['tomorrow', 'Завтра'], ['bk_time', 'Время'], ['bk_guests', 'Гостей'],
     ['bk_name', 'Имя'], ['bk_phone', 'Телефон'], ['bk_comment', 'Комментарий'], ['bk_comment_ph', 'Подсказка в поле комментария'],
@@ -234,7 +244,7 @@ let savedJSON = '';       // то, что сейчас опубликовано 
 let headSha = '';         // коммит, с которого загружены данные
 let dataBlobSha = '';     // версия data.js, с которой начали правку
 let newImages = {};       // путь -> { url } — фото (data-URL), выбранные, но ещё не опубликованные
-let view = 'menu';        // menu | cabins | texts | settings
+let view = 'menu';        // menu | sets | cabins | texts | settings
 let catIdx = 0;           // выбранный раздел
 let openItem = '';        // id раскрытого блюда
 let busy = false;
@@ -254,12 +264,12 @@ async function loadAll() {
   headSha = ref.object.sha;
   const file = await gh('GET', `/contents/${DATA_PATH}?ref=${headSha}`);
   dataBlobSha = file.sha;
-  data = parseData(b64ToText(file.content));
+  data = parseData(b64ToText(file.content)); if (!data.sets) data.sets = [];
   savedJSON = JSON.stringify(data); newImages = {};
   let restored = false;
   try {
     const d = JSON.parse(localStorage.getItem('st-admin-draft') || 'null');
-    if (d && d.base === dataBlobSha && d.data) { data = d.data; newImages = d.newImages || {}; restored = isDirty(); }
+    if (d && d.base === dataBlobSha && d.data) { data = d.data; if (!data.sets) data.sets = []; newImages = d.newImages || {}; restored = isDirty(); }
     else localStorage.removeItem('st-admin-draft');
   } catch (e) {}
   return restored;
@@ -452,8 +462,50 @@ function cabinsHTML() {
       ${data.cabins.map(cabHTML).join('') || '<p class="hint">Кабинок пока нет.</p>'}
     </div>`;
 }
+const SET_UNITS = [['', 'без единицы'], ['pc', 'шт'], ['kg', 'кг'], ['por', 'порции']];
+let openSet = -1;         // номер по порядку раскрытого набора
+const setLabel = s => `с человека, стол на ${s.people} человек · ${s.items.length} поз.`;
+function setHTML(s, i) {
+  const base = `sets.${i}`, open = openSet === i;
+  const head = `<div class="ihead">
+      <div class="nm"><b>Заказ на ${esc(s.price)} сом</b><span>${esc(setLabel(s))}</span></div>
+      <label class="sw"><input type="checkbox" data-act="set-toggle" data-i="${i}" ${s.hidden ? '' : 'checked'}> Показывать</label>
+      <button class="btn small" data-act="set-up" data-i="${i}" ${i === 0 ? 'disabled' : ''} title="Выше">↑</button>
+      <button class="btn small" data-act="set-down" data-i="${i}" ${i === data.sets.length - 1 ? 'disabled' : ''} title="Ниже">↓</button>
+      <button class="btn small ${open ? 'primary' : ''}" data-act="set-edit" data-i="${i}">${open ? 'Свернуть' : 'Изменить'}</button>
+    </div>`;
+  if (!open) return `<div class="item ${s.hidden ? 'off' : ''}">${head}</div>`;
+  return `<div class="item ${s.hidden ? 'off' : ''}">${head}
+    <div class="ibody">
+      <div class="g2">
+        <label class="field"><span>Цена с человека, сом</span><input type="number" min="0" data-path="${base}.price" data-num value="${esc(s.price)}"></label>
+        <label class="field"><span>На сколько человек стол</span><input type="number" min="1" data-path="${base}.people" data-num value="${esc(s.people)}"></label>
+      </div>
+      <div>
+        <div class="lbl" style="font-weight:700;margin-bottom:4px">Состав на весь стол</div>
+        <p class="hint" style="margin:0 0 6px">Название на трёх языках, затем количество и единица. Строку без количества (например, напитки) оставьте с пустым количеством.</p>
+        ${s.items.map((it, j) => `<div class="setrow">
+            ${LANGS.map(([l, ln]) => `<input type="text" placeholder="${ln}" aria-label="Название · ${ln}" data-path="${base}.items.${j}.name.${l}" value="${esc(it.name[l] || '')}">`).join('')}
+            <input type="text" placeholder="Кол-во" aria-label="Количество" inputmode="decimal" data-path="${base}.items.${j}.q" value="${esc(it.q || '')}">
+            <select aria-label="Единица" data-path="${base}.items.${j}.u">${SET_UNITS.map(([u, n]) => `<option value="${u}" ${(it.u || '') === u ? 'selected' : ''}>${n}</option>`).join('')}</select>
+            <div class="acts"><button class="btn small" data-act="si-up" data-i="${i}" data-j="${j}" ${j === 0 ? 'disabled' : ''} title="Выше">↑</button>
+              <button class="btn small" data-act="si-down" data-i="${i}" data-j="${j}" ${j === s.items.length - 1 ? 'disabled' : ''} title="Ниже">↓</button>
+              <button class="btn small danger" data-act="si-del" data-i="${i}" data-j="${j}" title="Убрать строку">✕</button></div>
+          </div>`).join('')}
+        <div style="margin-top:10px"><button class="btn small" data-act="si-add" data-i="${i}">+ Добавить строку</button></div>
+      </div>
+      <div class="rowbtns"><span class="sp"></span><button class="btn small danger" data-act="set-del" data-i="${i}">Удалить набор</button></div>
+    </div></div>`;
+}
+function setsHTML() {
+  return `<div class="panel">
+      <div class="rowbtns" style="margin-bottom:8px"><h2 style="margin:0">Заказ на стол · ${data.sets.length}</h2><span class="sp"></span><button class="btn small primary" data-act="set-add">+ Добавить набор</button></div>
+      <p class="hint" style="margin:0 0 12px">Готовые наборы на компанию. Цена указывается за одного человека, состав — на весь стол. Сумму за стол сайт считает сам. Гость выбирает набор и отправляет его вместе с бронью кабинки.</p>
+      ${data.sets.map(setHTML).join('') || '<p class="hint">Наборов пока нет — раздел на сайте не показывается.</p>'}
+    </div>`;
+}
 function textsHTML() {
-  const long = ['tagline', 'meta', 'menu_p', 'cabins_p', 'bk_note', 'no_wa', 'order_empty'];
+  const long = ['tagline', 'meta', 'menu_p', 'sets_p', 'set_next', 'cabins_p', 'bk_note', 'no_wa', 'order_empty'];
   return TEXT_GROUPS.map(([title, rows]) => `<div class="panel"><h2>${esc(title)}</h2>${rows.map(([key, label, hint]) => `<div class="textrow">
       <div class="lbl">${esc(label)}</div>${hint ? `<div class="hint" style="margin-bottom:6px">${esc(hint)}</div>` : ''}
       <div class="g3">${LANGS.map(([l, ln]) => { const v = String(getPath(data, `texts.${l}.${key}`) || ''); const multi = v.length > 60 || long.includes(key);
@@ -511,8 +563,8 @@ function render() {
       <button class="btn small green" id="publish" data-act="publish">Опубликовать</button>
     </div></div>
     <div class="wrap">
-      <div class="tabs">${[['menu', 'Меню и цены'], ['cabins', 'Кабинки'], ['texts', 'Тексты сайта'], ['settings', 'Контакты и настройки']].map(([v, n]) => `<button class="tab" data-act="view" data-view="${v}" aria-current="${view === v}">${n}</button>`).join('')}</div>
-      ${view === 'menu' ? menuHTML() : view === 'cabins' ? cabinsHTML() : view === 'texts' ? textsHTML() : settingsHTML()}
+      <div class="tabs">${[['menu', 'Меню и цены'], ['sets', 'Заказ на стол'], ['cabins', 'Кабинки'], ['texts', 'Тексты сайта'], ['settings', 'Контакты и настройки']].map(([v, n]) => `<button class="tab" data-act="view" data-view="${v}" aria-current="${view === v}">${n}</button>`).join('')}</div>
+      ${view === 'menu' ? menuHTML() : view === 'sets' ? setsHTML() : view === 'cabins' ? cabinsHTML() : view === 'texts' ? textsHTML() : settingsHTML()}
       <p class="hint" style="margin:6px 0 40px">После нажатия «Опубликовать» изменения появляются на сайте через 1–3 минуты.</p>
     </div>`;
   refreshBar();
@@ -540,7 +592,8 @@ document.addEventListener('input', e => {
   let v = el.value; const path = el.dataset.path;
   if (el.dataset.num !== undefined) v = v === '' ? 0 : Math.max(0, Math.round(Number(v) || 0));
   setPath(data, path, v);
-  const box = el.closest('.item'), mi = /^menu\.(\d+)\.items\.(\d+)\./.exec(path), mc = /^cabins\.(\d+)\./.exec(path), mn = /^menu\.(\d+)\.name\./.exec(path);
+  const box = el.closest('.item'), mi = /^menu\.(\d+)\.items\.(\d+)\./.exec(path), mc = /^cabins\.(\d+)\./.exec(path), mn = /^menu\.(\d+)\.name\./.exec(path), ms = /^sets\.(\d+)\.(price|people)$/.exec(path);
+  if (box && ms) { const st = data.sets[+ms[1]]; $('.nm b', box).textContent = `Заказ на ${st.price} сом`; $('.nm span', box).textContent = setLabel(st); }
   if (box && mi) { const it = data.menu[+mi[1]].items[+mi[2]]; $('.nm b', box).textContent = itemName(it); $('.nm span', box).textContent = priceLabel(it); }
   if (box && mc) { const c = data.cabins[+mc[1]]; $('.nm b', box).textContent = '№ ' + c.n; $('.nm span', box).textContent = cabLabel(c); }
   if (mn) { const chip = document.querySelector(`.tab[data-act="cat"][data-ci="${mn[1]}"]`), c = data.menu[+mn[1]]; if (chip) chip.firstChild.textContent = c.name.ru || c.name.ky || 'Без названия'; }
@@ -554,6 +607,7 @@ document.addEventListener('change', async e => {
     if (a === 'toggle') flag(it, el.checked);
     else if (a === 'cat-toggle') flag(cat, el.checked);
     else if (a === 'cab-toggle') flag(cab, el.checked);
+    else if (a === 'set-toggle') flag(data.sets[+el.dataset.i], el.checked);
     else if (a === 'move') { const to = +el.value; if (to !== ci) { cat.items.splice(ii, 1); data.menu[to].items.push(it); catIdx = to; } }
     else if (a === 'cat-photo') {
       const file = el.files && el.files[0]; if (!file) return;
@@ -595,7 +649,14 @@ document.addEventListener('click', async e => {
   else if (a === 'cab-edit') openCab = openCab === i ? -1 : i;
   else if (a === 'cab-up' || a === 'cab-down') { const j = i + (a === 'cab-up' ? -1 : 1); swap(cabs, i, j); openCab = openCab === i ? j : openCab === j ? i : openCab; }
   else if (a === 'cab-del') { if (!confirm(`Удалить кабинку № ${cabs[i].n}?`)) return; cabs.splice(i, 1); openCab = -1; }
-  else if (a === 'discard') { if (!confirm('Отменить все неопубликованные правки?')) return; data = JSON.parse(savedJSON); newImages = {}; openItem = ''; openCab = -1; }
+  else if (a === 'set-add') { const last = data.sets[data.sets.length - 1]; data.sets.push({ id: uid('s'), price: 0, people: last ? last.people : 10, items: [{ name: blank(), q: '', u: 'pc' }] }); openSet = data.sets.length - 1; }
+  else if (a === 'set-edit') openSet = openSet === i ? -1 : i;
+  else if (a === 'set-up' || a === 'set-down') { const j = i + (a === 'set-up' ? -1 : 1); swap(data.sets, i, j); openSet = openSet === i ? j : openSet === j ? i : openSet; }
+  else if (a === 'set-del') { if (!confirm(`Удалить набор «Заказ на ${data.sets[i].price} сом»?`)) return; data.sets.splice(i, 1); openSet = -1; }
+  else if (a === 'si-add') data.sets[i].items.push({ name: blank(), q: '', u: 'pc' });
+  else if (a === 'si-up' || a === 'si-down') { const j = +b.dataset.j; swap(data.sets[i].items, j, j + (a === 'si-up' ? -1 : 1)); }
+  else if (a === 'si-del') data.sets[i].items.splice(+b.dataset.j, 1);
+  else if (a === 'discard') { if (!confirm('Отменить все неопубликованные правки?')) return; data = JSON.parse(savedJSON); newImages = {}; openItem = ''; openCab = -1; openSet = -1; }
   else if (a === 'publish') { await publish(); return; }
   else return;
   render(); saveDraft();
@@ -620,6 +681,13 @@ function validate() {
     if (nums.has(c.n)) errs.push(`Номер кабинки ${c.n} указан дважды.`); nums.add(c.n);
     if (!(c.seats > 0)) errs.push(`Кабинка № ${c.n}: не указано, сколько гостей помещается.`);
     if (!c.img) errs.push(`Кабинка № ${c.n}: нет фото.`);
+  });
+  data.sets.forEach(st => {
+    const sn = `Заказ на стол (${st.price || 0} сом)`;
+    if (!(st.price > 0)) errs.push('Заказ на стол: у одного из наборов не указана цена с человека.');
+    if (!(st.people > 0)) errs.push(`${sn}: не указано, на сколько человек стол.`);
+    if (!st.items.length) errs.push(`${sn}: пустой состав.`);
+    if (st.items.some(it => !(it.name.ru || it.name.ky || it.name.en))) errs.push(`${sn}: в составе есть строка без названия.`);
   });
   if (!((data.settings.whatsapp || '').replace(/\D/g, '').length >= 9)) errs.push('В настройках не указан номер WhatsApp — заявки и заказы некуда отправлять.');
   return [...new Set(errs)];
