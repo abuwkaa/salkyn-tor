@@ -145,9 +145,9 @@ const TEXT_GROUPS = [
     ['seats', 'Вместимость', '{n} — число гостей.'], ['nofit', 'Пометка у тесной кабинки'], ['book', 'Кнопка брони'], ['photo', 'Подпись кнопки увеличения фото']]],
   ['Заказ на стол', [
     ['door_sets', 'Кнопка и заголовок раздела'], ['sets_p', 'Подсказка под заголовком'],
-    ['set_per', 'Пометка у цены: с человека'], ['set_for', 'На сколько человек', '{n} — число человек.'], ['set_total', 'Сумма за весь стол', '{sum} — сумма.'],
+    ['set_for', 'На сколько человек', '{n} — число человек.'],
     ['set_more', 'Кнопка «Весь состав»'], ['set_less', 'Кнопка «Свернуть»'], ['set_pick', 'Кнопка выбора набора'], ['set_picked', 'Набор выбран'],
-    ['set_next', 'Подсказка над кабинками после выбора набора', '{p} — цена с человека.'], ['set_drop', 'Кнопка «Убрать»'],
+    ['set_next', 'Подсказка над кабинками после выбора набора', '{p} — цена за весь стол.'], ['set_drop', 'Кнопка «Убрать»'],
     ['bk_set', 'Поле в окне брони'], ['bk_set_none', 'Вариант «Без набора»'], ['m_set', 'В сообщении: заказ на стол'],
     ['su_pc', 'Единица в наборе: штуки'], ['su_kg', 'Единица в наборе: килограммы'], ['su_por', 'Единица в наборе: порции']]],
   ['Бронь', [
@@ -476,7 +476,7 @@ function cabinsHTML() {
 }
 const SET_UNITS = [['', 'без единицы'], ['pc', 'шт'], ['kg', 'кг'], ['por', 'порции']];
 let openSet = -1;         // номер по порядку раскрытого набора
-const setLabel = s => `с человека, стол на ${s.people} человек · ${s.items.length} поз.`;
+const setLabel = s => `за весь стол на ${s.people} человек · ${s.items.length} поз.`;
 function setHTML(s, i) {
   const base = `sets.${i}`, open = openSet === i;
   const head = `<div class="ihead">
@@ -490,7 +490,7 @@ function setHTML(s, i) {
   return `<div class="item ${s.hidden ? 'off' : ''}">${head}
     <div class="ibody">
       <div class="g2">
-        <label class="field"><span>Цена с человека, сом</span><input type="number" min="0" data-path="${base}.price" data-num value="${esc(s.price)}"></label>
+        <label class="field"><span>Цена за весь стол, сом</span><input type="number" min="0" data-path="${base}.price" data-num value="${esc(s.price)}"></label>
         <label class="field"><span>На сколько человек стол</span><input type="number" min="1" data-path="${base}.people" data-num value="${esc(s.people)}"></label>
       </div>
       <div>
@@ -696,7 +696,7 @@ function validate() {
   });
   data.sets.forEach(st => {
     const sn = `Заказ на стол (${st.price || 0} сом)`;
-    if (!(st.price > 0)) errs.push('Заказ на стол: у одного из наборов не указана цена с человека.');
+    if (!(st.price > 0)) errs.push('Заказ на стол: у одного из наборов не указана цена за стол.');
     if (!(st.people > 0)) errs.push(`${sn}: не указано, на сколько человек стол.`);
     if (!st.items.length) errs.push(`${sn}: пустой состав.`);
     if (st.items.some(it => !(it.name.ru || it.name.ky || it.name.en))) errs.push(`${sn}: в составе есть строка без названия.`);

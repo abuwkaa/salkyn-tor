@@ -131,7 +131,6 @@ h1,h2,h3,p{margin:0}
 .set-for{font-size:15px;color:#9CD3CC}
 .set-price{font:400 clamp(54px,12vw,84px)/1 var(--display);color:#fff;font-variant-numeric:tabular-nums}
 .set-price small{font:400 17px var(--text);color:#A9C4B8;margin-left:8px}
-.set-per{color:#A9C4B8;font-size:15px}
 .set-list{list-style:none;margin:0;padding:0}
 .set-list li{display:flex;align-items:baseline;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.12)}
 .set-list .nm{font:400 17px/1.35 var(--text);color:#E9F3EC;min-width:0}
@@ -437,7 +436,7 @@ function orderMessage() {
 // ---------- заказ на стол ----------
 const SET_HEAD = 8;   // сколько строк состава видно сразу, остальное — по кнопке
 const setAmount = i => { const q = String(i.q || '').trim(), u = i.u ? t('su_' + i.u) : ''; return q ? `${esc(lang === 'en' ? q.replace(',', '.') : q)}${u ? ` <small>${esc(u)}</small>` : ''}` : ''; };
-const setLine = s => `${money(s.price)} ${t('som')} ${t('set_per')}, ${t('set_for', { n: s.people })} (${t('set_total', { sum: money(s.price * s.people) })})`;
+const setLine = s => `${money(s.price)} ${t('som')}, ${t('set_for', { n: s.people })}`;   // цена — за весь стол
 const moreLabel = (s, open) => open ? t('set_less') : `${t('set_more')} · ${s.items.length}`;
 function renderSets() {
   $('#sets').hidden = $('#door-sets').hidden = !SETS.length; if (!SETS.length) return;
@@ -446,8 +445,7 @@ function renderSets() {
     const on = mySet === s.id, open = openSets.has(s.id), rest = s.items.slice(SET_HEAD);
     return `<article class="set ${on ? 'on' : ''} ${open ? 'open' : ''}" data-set="${esc(s.id)}">
       <div class="set-top"><span class="set-for">${esc(t('set_for', { n: s.people }))}</span>
-        <div class="set-price">${money(s.price)}<small>${esc(t('som'))}</small></div>
-        <span class="set-per">${esc(t('set_per'))} · ${esc(t('set_total', { sum: money(s.price * s.people) }))}</span></div>
+        <div class="set-price">${money(s.price)}<small>${esc(t('som'))}</small></div></div>
       <ul class="set-list">${s.items.slice(0, SET_HEAD).map(li).join('')}</ul>
       ${rest.length ? `<div class="set-rest"><ul class="set-list">${rest.map(li).join('')}</ul></div><button class="set-more" data-more aria-expanded="${open}">${esc(moreLabel(s, open))}</button>` : ''}
       <button class="btn ${on ? '' : 'solid'}" data-pick="${esc(s.id)}">${esc(t(on ? 'set_picked' : 'set_pick'))}${on ? ' ✓' : ''}</button>
@@ -491,7 +489,7 @@ function openBooking(n) {
     <div class="fld"><span>${esc(t('bk_date'))}</span><div class="chips">${days.map((d, i) => `<button class="chip" data-date="${iso(d)}" aria-pressed="${i === 0}"><small>${esc(i === 0 ? t('today') : i === 1 ? t('tomorrow') : t('wd')[d.getDay()])}</small>${d.getDate()} ${esc(t('mon')[d.getMonth()].slice(0, 3))}</button>`).join('')}</div></div>
     <div class="fld"><span>${esc(t('bk_time'))}</span><div class="chips" id="bk-times">${slots().map(s => `<button class="chip t" data-time="${s}" aria-pressed="false">${s}</button>`).join('')}</div></div>
     <div class="fld"><span>${esc(t('bk_guests'))}</span><div class="party"><button class="step" data-guests="-1" aria-label="${esc(t('dec'))}">−</button><b id="bk-guests">${bk.guests}</b><button class="step" data-guests="1" aria-label="${esc(t('inc'))}">+</button><span class="hint" id="bk-cap"></span></div></div>
-    ${SETS.length ? `<div class="fld"><span>${esc(t('bk_set'))}</span><div class="chips"><button class="chip" data-bkset="" aria-pressed="${!bk.set}">${esc(t('bk_set_none'))}</button>${SETS.map(s => `<button class="chip" data-bkset="${esc(s.id)}" aria-pressed="${bk.set === s.id}">${money(s.price)} ${esc(t('som'))}<small>${esc(t('set_per'))}</small></button>`).join('')}</div></div>` : ''}
+    ${SETS.length ? `<div class="fld"><span>${esc(t('bk_set'))}</span><div class="chips"><button class="chip" data-bkset="" aria-pressed="${!bk.set}">${esc(t('bk_set_none'))}</button>${SETS.map(s => `<button class="chip" data-bkset="${esc(s.id)}" aria-pressed="${bk.set === s.id}">${money(s.price)} ${esc(t('som'))}<small>${esc(t('set_for', { n: s.people }))}</small></button>`).join('')}</div></div>` : ''}
     <div class="two">
       <label class="fld"><span>${esc(t('bk_name'))}</span><input type="text" id="bk-name" autocomplete="name" value="${esc(guest.name || '')}"></label>
       <label class="fld"><span>${esc(t('bk_phone'))}</span><input type="tel" id="bk-phone" autocomplete="tel" inputmode="tel" value="${esc(guest.phone || '')}"></label>
